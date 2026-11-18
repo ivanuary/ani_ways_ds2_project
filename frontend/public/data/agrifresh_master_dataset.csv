@@ -1,0 +1,79 @@
+﻿from_id,from_name,from_type,from_latitude,from_longitude,to_id,to_name,to_type,to_latitude,to_longitude,distance_km,temperature_c,assumed_speed_kmh,estimated_hours,data_direction_note
+F0,Cosmic Farm,Farm,16.4465857417151,120.637295450734,M0,"Balintawak Market, Quezon City",Market,14.6573921565847,121.003976426112,235.2,23.5,50,4.704,original_undirected_assumption
+M0,"Balintawak Market, Quezon City",Market,14.6573921565847,121.003976426112,F0,Cosmic Farm,Farm,16.4465857417151,120.637295450734,235.2,23.5,50,4.704,reverse_assumed_same
+F0,Cosmic Farm,Farm,16.4465857417151,120.637295450734,M1,"Nepa Q-Mart, Quezon City",Market,14.6291032743131,121.050334370014,240.0,23.5,50,4.8,original_undirected_assumption
+M1,"Nepa Q-Mart, Quezon City",Market,14.6291032743131,121.050334370014,F0,Cosmic Farm,Farm,16.4465857417151,120.637295450734,240.0,23.5,50,4.8,reverse_assumed_same
+F0,Cosmic Farm,Farm,16.4465857417151,120.637295450734,M2,"Divisoria/ Padre Rada Market, Manila",Market,14.6022352313368,120.970134789403,241.5,23.5,50,4.83,original_undirected_assumption
+M2,"Divisoria/ Padre Rada Market, Manila",Market,14.6022352313368,120.970134789403,F0,Cosmic Farm,Farm,16.4465857417151,120.637295450734,241.5,23.5,50,4.83,reverse_assumed_same
+F0,Cosmic Farm,Farm,16.4465857417151,120.637295450734,M3,"Blumentritt Market, Manila",Market,14.6225383832495,120.983199855999,239.2,23.5,50,4.784,original_undirected_assumption
+M3,"Blumentritt Market, Manila",Market,14.6225383832495,120.983199855999,F0,Cosmic Farm,Farm,16.4465857417151,120.637295450734,239.2,23.5,50,4.784,reverse_assumed_same
+F0,Cosmic Farm,Farm,16.4465857417151,120.637295450734,M4,"Valenzuela Wholesale Market, Valenzuela",Market,14.6817780980466,120.978414910477,231.5,23.5,50,4.63,original_undirected_assumption
+M4,"Valenzuela Wholesale Market, Valenzuela",Market,14.6817780980466,120.978414910477,F0,Cosmic Farm,Farm,16.4465857417151,120.637295450734,231.5,23.5,50,4.63,reverse_assumed_same
+F0,Cosmic Farm,Farm,16.4465857417151,120.637295450734,M5,"Pasig City Mega Market, Pasig",Market,14.5586798087618,121.084044711629,254.1,23.5,50,5.082,original_undirected_assumption
+M5,"Pasig City Mega Market, Pasig",Market,14.5586798087618,121.084044711629,F0,Cosmic Farm,Farm,16.4465857417151,120.637295450734,254.1,23.5,50,5.082,reverse_assumed_same
+F1,The Master's Garden,Farm,16.443969997512,120.555141676663,M0,"Balintawak Market, Quezon City",Market,14.6573921565847,121.003976426112,237.1,23.5,50,4.742,original_undirected_assumption
+M0,"Balintawak Market, Quezon City",Market,14.6573921565847,121.003976426112,F1,The Master's Garden,Farm,16.443969997512,120.555141676663,237.1,23.5,50,4.742,reverse_assumed_same
+F1,The Master's Garden,Farm,16.443969997512,120.555141676663,M1,"Nepa Q-Mart, Quezon City",Market,14.6291032743131,121.050334370014,242.0,23.5,50,4.84,original_undirected_assumption
+M1,"Nepa Q-Mart, Quezon City",Market,14.6291032743131,121.050334370014,F1,The Master's Garden,Farm,16.443969997512,120.555141676663,242.0,23.5,50,4.84,reverse_assumed_same
+F1,The Master's Garden,Farm,16.443969997512,120.555141676663,M2,"Divisoria/ Padre Rada Market, Manila",Market,14.6022352313368,120.970134789403,243.1,23.5,50,4.862,original_undirected_assumption
+M2,"Divisoria/ Padre Rada Market, Manila",Market,14.6022352313368,120.970134789403,F1,The Master's Garden,Farm,16.443969997512,120.555141676663,243.1,23.5,50,4.862,reverse_assumed_same
+F1,The Master's Garden,Farm,16.443969997512,120.555141676663,M3,"Blumentritt Market, Manila",Market,14.6225383832495,120.983199855999,240.9,23.5,50,4.818,original_undirected_assumption
+M3,"Blumentritt Market, Manila",Market,14.6225383832495,120.983199855999,F1,The Master's Garden,Farm,16.443969997512,120.555141676663,240.9,23.5,50,4.818,reverse_assumed_same
+F1,The Master's Garden,Farm,16.443969997512,120.555141676663,M4,"Valenzuela Wholesale Market, Valenzuela",Market,14.6817780980466,120.978414910477,233.3,23.5,50,4.666,original_undirected_assumption
+M4,"Valenzuela Wholesale Market, Valenzuela",Market,14.6817780980466,120.978414910477,F1,The Master's Garden,Farm,16.443969997512,120.555141676663,233.3,23.5,50,4.666,reverse_assumed_same
+F1,The Master's Garden,Farm,16.443969997512,120.555141676663,M5,"Pasig City Mega Market, Pasig",Market,14.5586798087618,121.084044711629,256.2,23.5,50,5.124,original_undirected_assumption
+M5,"Pasig City Mega Market, Pasig",Market,14.5586798087618,121.084044711629,F1,The Master's Garden,Farm,16.443969997512,120.555141676663,256.2,23.5,50,5.124,reverse_assumed_same
+F2,Laurena Agro-Farm,Farm,15.7593794657503,120.949815915952,M0,"Balintawak Market, Quezon City",Market,14.6573921565847,121.003976426112,126.4,27.3,50,2.528,original_undirected_assumption
+M0,"Balintawak Market, Quezon City",Market,14.6573921565847,121.003976426112,F2,Laurena Agro-Farm,Farm,15.7593794657503,120.949815915952,126.4,27.3,50,2.528,reverse_assumed_same
+F2,Laurena Agro-Farm,Farm,15.7593794657503,120.949815915952,M1,"Nepa Q-Mart, Quezon City",Market,14.6291032743131,121.050334370014,129.9,27.3,50,2.598,original_undirected_assumption
+M1,"Nepa Q-Mart, Quezon City",Market,14.6291032743131,121.050334370014,F2,Laurena Agro-Farm,Farm,15.7593794657503,120.949815915952,129.9,27.3,50,2.598,reverse_assumed_same
+F2,Laurena Agro-Farm,Farm,15.7593794657503,120.949815915952,M2,"Divisoria/ Padre Rada Market, Manila",Market,14.6022352313368,120.970134789403,132.5,27.3,50,2.65,original_undirected_assumption
+M2,"Divisoria/ Padre Rada Market, Manila",Market,14.6022352313368,120.970134789403,F2,Laurena Agro-Farm,Farm,15.7593794657503,120.949815915952,132.5,27.3,50,2.65,reverse_assumed_same
+F2,Laurena Agro-Farm,Farm,15.7593794657503,120.949815915952,M3,"Blumentritt Market, Manila",Market,14.6225383832495,120.983199855999,130.3,27.3,50,2.606,original_undirected_assumption
+M3,"Blumentritt Market, Manila",Market,14.6225383832495,120.983199855999,F2,Laurena Agro-Farm,Farm,15.7593794657503,120.949815915952,130.3,27.3,50,2.606,reverse_assumed_same
+F2,Laurena Agro-Farm,Farm,15.7593794657503,120.949815915952,M4,"Valenzuela Wholesale Market, Valenzuela",Market,14.6817780980466,120.978414910477,123.5,27.3,50,2.47,original_undirected_assumption
+M4,"Valenzuela Wholesale Market, Valenzuela",Market,14.6817780980466,120.978414910477,F2,Laurena Agro-Farm,Farm,15.7593794657503,120.949815915952,123.5,27.3,50,2.47,reverse_assumed_same
+F2,Laurena Agro-Farm,Farm,15.7593794657503,120.949815915952,M5,"Pasig City Mega Market, Pasig",Market,14.5586798087618,121.084044711629,141.0,27.3,50,2.82,original_undirected_assumption
+M5,"Pasig City Mega Market, Pasig",Market,14.5586798087618,121.084044711629,F2,Laurena Agro-Farm,Farm,15.7593794657503,120.949815915952,141.0,27.3,50,2.82,reverse_assumed_same
+F3,Prosperity Farm Corporation,Farm,15.8258710929707,120.972233570548,M0,"Balintawak Market, Quezon City",Market,14.6573921565847,121.003976426112,133.9,27.3,50,2.678,original_undirected_assumption
+M0,"Balintawak Market, Quezon City",Market,14.6573921565847,121.003976426112,F3,Prosperity Farm Corporation,Farm,15.8258710929707,120.972233570548,133.9,27.3,50,2.678,reverse_assumed_same
+F3,Prosperity Farm Corporation,Farm,15.8258710929707,120.972233570548,M1,"Nepa Q-Mart, Quezon City",Market,14.6291032743131,121.050334370014,137.3,27.3,50,2.746,original_undirected_assumption
+M1,"Nepa Q-Mart, Quezon City",Market,14.6291032743131,121.050334370014,F3,Prosperity Farm Corporation,Farm,15.8258710929707,120.972233570548,137.3,27.3,50,2.746,reverse_assumed_same
+F3,Prosperity Farm Corporation,Farm,15.8258710929707,120.972233570548,M2,"Divisoria/ Padre Rada Market, Manila",Market,14.6022352313368,120.970134789403,140.1,27.3,50,2.802,original_undirected_assumption
+M2,"Divisoria/ Padre Rada Market, Manila",Market,14.6022352313368,120.970134789403,F3,Prosperity Farm Corporation,Farm,15.8258710929707,120.972233570548,140.1,27.3,50,2.802,reverse_assumed_same
+F3,Prosperity Farm Corporation,Farm,15.8258710929707,120.972233570548,M3,"Blumentritt Market, Manila",Market,14.6225383832495,120.983199855999,137.8,27.3,50,2.756,original_undirected_assumption
+M3,"Blumentritt Market, Manila",Market,14.6225383832495,120.983199855999,F3,Prosperity Farm Corporation,Farm,15.8258710929707,120.972233570548,137.8,27.3,50,2.756,reverse_assumed_same
+F3,Prosperity Farm Corporation,Farm,15.8258710929707,120.972233570548,M4,"Valenzuela Wholesale Market, Valenzuela",Market,14.6817780980466,120.978414910477,131.0,27.3,50,2.62,original_undirected_assumption
+M4,"Valenzuela Wholesale Market, Valenzuela",Market,14.6817780980466,120.978414910477,F3,Prosperity Farm Corporation,Farm,15.8258710929707,120.972233570548,131.0,27.3,50,2.62,reverse_assumed_same
+F3,Prosperity Farm Corporation,Farm,15.8258710929707,120.972233570548,M5,"Pasig City Mega Market, Pasig",Market,14.5586798087618,121.084044711629,148.5,27.3,50,2.97,original_undirected_assumption
+M5,"Pasig City Mega Market, Pasig",Market,14.5586798087618,121.084044711629,F3,Prosperity Farm Corporation,Farm,15.8258710929707,120.972233570548,148.5,27.3,50,2.97,reverse_assumed_same
+M0,"Balintawak Market, Quezon City",Market,14.6573921565847,121.003976426112,M1,"Nepa Q-Mart, Quezon City",Market,14.6291032743131,121.050334370014,7.4,27.4,50,0.148,original_undirected_assumption
+M1,"Nepa Q-Mart, Quezon City",Market,14.6291032743131,121.050334370014,M0,"Balintawak Market, Quezon City",Market,14.6573921565847,121.003976426112,7.4,27.4,50,0.148,reverse_assumed_same
+M0,"Balintawak Market, Quezon City",Market,14.6573921565847,121.003976426112,M2,"Divisoria/ Padre Rada Market, Manila",Market,14.6022352313368,120.970134789403,8.9,27.4,50,0.178,original_undirected_assumption
+M2,"Divisoria/ Padre Rada Market, Manila",Market,14.6022352313368,120.970134789403,M0,"Balintawak Market, Quezon City",Market,14.6573921565847,121.003976426112,8.9,27.4,50,0.178,reverse_assumed_same
+M0,"Balintawak Market, Quezon City",Market,14.6573921565847,121.003976426112,M3,"Blumentritt Market, Manila",Market,14.6225383832495,120.983199855999,5.4,27.4,50,0.108,original_undirected_assumption
+M3,"Blumentritt Market, Manila",Market,14.6225383832495,120.983199855999,M0,"Balintawak Market, Quezon City",Market,14.6573921565847,121.003976426112,5.4,27.4,50,0.108,reverse_assumed_same
+M0,"Balintawak Market, Quezon City",Market,14.6573921565847,121.003976426112,M4,"Valenzuela Wholesale Market, Valenzuela",Market,14.6817780980466,120.978414910477,5.0,27.4,50,0.1,original_undirected_assumption
+M4,"Valenzuela Wholesale Market, Valenzuela",Market,14.6817780980466,120.978414910477,M0,"Balintawak Market, Quezon City",Market,14.6573921565847,121.003976426112,5.0,27.4,50,0.1,reverse_assumed_same
+M0,"Balintawak Market, Quezon City",Market,14.6573921565847,121.003976426112,M5,"Pasig City Mega Market, Pasig",Market,14.5586798087618,121.084044711629,18.1,27.4,50,0.362,original_undirected_assumption
+M5,"Pasig City Mega Market, Pasig",Market,14.5586798087618,121.084044711629,M0,"Balintawak Market, Quezon City",Market,14.6573921565847,121.003976426112,18.1,27.4,50,0.362,reverse_assumed_same
+M1,"Nepa Q-Mart, Quezon City",Market,14.6291032743131,121.050334370014,M2,"Divisoria/ Padre Rada Market, Manila",Market,14.6022352313368,120.970134789403,11.4,27.4,50,0.228,original_undirected_assumption
+M2,"Divisoria/ Padre Rada Market, Manila",Market,14.6022352313368,120.970134789403,M1,"Nepa Q-Mart, Quezon City",Market,14.6291032743131,121.050334370014,11.4,27.4,50,0.228,reverse_assumed_same
+M1,"Nepa Q-Mart, Quezon City",Market,14.6291032743131,121.050334370014,M3,"Blumentritt Market, Manila",Market,14.6225383832495,120.983199855999,8.7,27.4,50,0.174,original_undirected_assumption
+M3,"Blumentritt Market, Manila",Market,14.6225383832495,120.983199855999,M1,"Nepa Q-Mart, Quezon City",Market,14.6291032743131,121.050334370014,8.7,27.4,50,0.174,reverse_assumed_same
+M1,"Nepa Q-Mart, Quezon City",Market,14.6291032743131,121.050334370014,M4,"Valenzuela Wholesale Market, Valenzuela",Market,14.6817780980466,120.978414910477,12.1,27.4,50,0.242,original_undirected_assumption
+M4,"Valenzuela Wholesale Market, Valenzuela",Market,14.6817780980466,120.978414910477,M1,"Nepa Q-Mart, Quezon City",Market,14.6291032743131,121.050334370014,12.1,27.4,50,0.242,reverse_assumed_same
+M1,"Nepa Q-Mart, Quezon City",Market,14.6291032743131,121.050334370014,M5,"Pasig City Mega Market, Pasig",Market,14.5586798087618,121.084044711629,11.2,27.4,50,0.224,original_undirected_assumption
+M5,"Pasig City Mega Market, Pasig",Market,14.5586798087618,121.084044711629,M1,"Nepa Q-Mart, Quezon City",Market,14.6291032743131,121.050334370014,11.2,27.4,50,0.224,reverse_assumed_same
+M2,"Divisoria/ Padre Rada Market, Manila",Market,14.6022352313368,120.970134789403,M3,"Blumentritt Market, Manila",Market,14.6225383832495,120.983199855999,3.2,27.4,50,0.064,original_undirected_assumption
+M3,"Blumentritt Market, Manila",Market,14.6225383832495,120.983199855999,M2,"Divisoria/ Padre Rada Market, Manila",Market,14.6022352313368,120.970134789403,3.2,27.4,50,0.064,reverse_assumed_same
+M2,"Divisoria/ Padre Rada Market, Manila",Market,14.6022352313368,120.970134789403,M4,"Valenzuela Wholesale Market, Valenzuela",Market,14.6817780980466,120.978414910477,11.1,27.4,50,0.222,original_undirected_assumption
+M4,"Valenzuela Wholesale Market, Valenzuela",Market,14.6817780980466,120.978414910477,M2,"Divisoria/ Padre Rada Market, Manila",Market,14.6022352313368,120.970134789403,11.1,27.4,50,0.222,reverse_assumed_same
+M2,"Divisoria/ Padre Rada Market, Manila",Market,14.6022352313368,120.970134789403,M5,"Pasig City Mega Market, Pasig",Market,14.5586798087618,121.084044711629,17.1,27.4,50,0.342,original_undirected_assumption
+M5,"Pasig City Mega Market, Pasig",Market,14.5586798087618,121.084044711629,M2,"Divisoria/ Padre Rada Market, Manila",Market,14.6022352313368,120.970134789403,17.1,27.4,50,0.342,reverse_assumed_same
+M3,"Blumentritt Market, Manila",Market,14.6225383832495,120.983199855999,M4,"Valenzuela Wholesale Market, Valenzuela",Market,14.6817780980466,120.978414910477,8.3,27.4,50,0.166,original_undirected_assumption
+M4,"Valenzuela Wholesale Market, Valenzuela",Market,14.6817780980466,120.978414910477,M3,"Blumentritt Market, Manila",Market,14.6225383832495,120.983199855999,8.3,27.4,50,0.166,reverse_assumed_same
+M3,"Blumentritt Market, Manila",Market,14.6225383832495,120.983199855999,M5,"Pasig City Mega Market, Pasig",Market,14.5586798087618,121.084044711629,16.9,27.4,50,0.338,original_undirected_assumption
+M5,"Pasig City Mega Market, Pasig",Market,14.5586798087618,121.084044711629,M3,"Blumentritt Market, Manila",Market,14.6225383832495,120.983199855999,16.9,27.4,50,0.338,reverse_assumed_same
+M4,"Valenzuela Wholesale Market, Valenzuela",Market,14.6817780980466,120.978414910477,M5,"Pasig City Mega Market, Pasig",Market,14.5586798087618,121.084044711629,23.1,27.4,50,0.462,original_undirected_assumption
+M5,"Pasig City Mega Market, Pasig",Market,14.5586798087618,121.084044711629,M4,"Valenzuela Wholesale Market, Valenzuela",Market,14.6817780980466,120.978414910477,23.1,27.4,50,0.462,reverse_assumed_same
