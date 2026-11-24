@@ -21,6 +21,7 @@
 
 ### Changed
 
+- Alternated Home page section backgrounds (warm white, sage, warm white, sage) from the hero down.
 - Replaced manual location, travel-time, and temperature entry with a three-step selection flow.
 - Updated permutation and recursive freshness calculations to use CSV records matched by location ID.
 - Updated route comparison details to show road distance/time and CSV temperature values.

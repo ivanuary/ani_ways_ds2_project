@@ -1,0 +1,249 @@
+/* ---------- 6. Results and tables ---------- */
+
+.notice {
+  margin-bottom: 20px;
+  padding: 22px;
+  background: var(--yellow);
+  display: flex;
+  gap: 17px;
+}
+.notice h2 {
+  font-size: 18px;
+}
+.notice p {
+  margin-top: 7px;
+  color: var(--yellow-text);
+  font-size: 13px;
+}
+.notice .status {
+  margin-top: 12px;
+}
+.notice-icon {
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+  background: #f9c43b;
+  color: var(--yellow-text);
+  display: grid;
+  place-items: center;
+  font-weight: 700;
+}
+
+.recommendation {
+  padding: 30px;
+  background: var(--green-pale);
+}
+.recommendation.failing {
+  background: #fffaf0;
+}
+.recommendation-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 20px;
+}
+.route-line {
+  margin: 28px 0;
+  display: flex;
+  align-items: center;
+  overflow-x: auto;
+  padding-bottom: 4px;
+}
+.route-step {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-left: 9px;
+  color: var(--muted);
+  font-size: 18px;
+}
+.route-node {
+  padding: 10px 12px;
+  background: var(--white);
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 650;
+  white-space: nowrap;
+}
+.route-node.origin {
+  background: var(--green-dark);
+  color: var(--white);
+}
+
+.stats {
+  margin: 20px 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 12px;
+}
+.recommendation .stats {
+  margin-bottom: 0;
+}
+.stat {
+  padding: 17px;
+  background: rgba(255, 255, 255, 0.72);
+}
+.stat span {
+  display: block;
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+.stat strong {
+  display: block;
+  margin-top: 7px;
+  font-size: 19px;
+}
+
+/* Quality chart */
+.chart {
+  display: grid;
+  gap: 18px;
+}
+.chart-row {
+  display: grid;
+  grid-template-columns: 150px 1fr;
+  gap: 16px;
+  align-items: center;
+}
+.chart-label {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 12px;
+}
+.chart-label span {
+  color: var(--text);
+  font-weight: 650;
+}
+.chart-track {
+  position: relative;
+  height: 24px;
+  background: var(--green-pale);
+}
+.chart-bar {
+  position: absolute;
+  inset: 0 auto 0 0;
+  background: var(--green-light);
+}
+.chart-threshold {
+  position: absolute;
+  top: -3px;
+  bottom: -3px;
+  width: 2px;
+  background: var(--red);
+}
+
+/* Tables */
+.table-wrap {
+  overflow-x: auto;
+}
+table {
+  width: 100%;
+  min-width: 760px;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+th {
+  padding: 12px 14px;
+  background: var(--green-pale);
+  color: var(--muted);
+  font-size: 11px;
+  letter-spacing: 0.05em;
+  text-align: left;
+  text-transform: uppercase;
+}
+td {
+  padding: 14px;
+  color: var(--text);
+}
+.table-wrap > table > tbody > tr:nth-child(even) {
+  background: var(--cream);
+}
+.details-row > td {
+  padding: 20px 54px 24px;
+  background: var(--cream);
+}
+.details-row table {
+  min-width: 0;
+  margin-top: 12px;
+}
+.details-row table th,
+.details-row table td {
+  padding: 8px 10px;
+  background: var(--white);
+  font-size: 11px;
+  text-transform: none;
+}
+.details-row table th {
+  background: var(--green-pale);
+}
+
+/* Comparison controls */
+.table-controls {
+  margin-bottom: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+.filter-buttons {
+  padding: 3px;
+  background: var(--green-pale);
+  display: flex;
+}
+.filter-buttons button {
+  min-height: 34px;
+  padding: 0 14px;
+  color: var(--text);
+  font-size: 12px;
+}
+.filter-buttons button.active {
+  background: var(--white);
+  color: var(--green-dark);
+  font-weight: 700;
+}
+.empty {
+  padding: 40px;
+  text-align: center;
+  font-size: 14px;
+}
+
+/* "View Calculations" */
+.calculations summary {
+  color: var(--green-dark);
+  font-size: 15px;
+  font-weight: 650;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  list-style: none; /* hides the triangle */
+}
+.calculations summary::-webkit-details-marker {
+  display: none; /* hides the triangle in Safari */
+}
+.calculations[open] summary {
+  margin-bottom: 20px;
+}
+.formula-box {
+  padding: 16px;
+  background: var(--green-pale);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.formula-box span {
+  color: var(--text);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.formula-box strong {
+  font-size: 13px;
+}
+.formula-box code {
+  color: var(--ink);
+}

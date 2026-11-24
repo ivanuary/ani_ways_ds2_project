@@ -1,0 +1,113 @@
+/* ---------- 2. Layout ---------- */
+
+.app {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+main {
+  flex: 1;
+}
+.container {
+  width: min(1100px, calc(100% - 40px));
+  margin: 0 auto;
+}
+.container.narrow {
+  width: min(920px, calc(100% - 40px));
+}
+.grid {
+  display: grid;
+  gap: 18px;
+}
+.grid.two {
+  grid-template-columns: 1fr 1fr;
+}
+.grid.three {
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+}
+
+/* Header */
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  height: 68px;
+  background: rgba(255, 255, 255, 0.97);
+}
+.header-inner {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 19px;
+}
+.logo {
+  width: 34px;
+  height: 34px;
+  background: var(--green-pale);
+  color: var(--green-dark);
+  display: grid;
+  place-items: center;
+}
+.logo svg {
+  width: 22px;
+  height: 22px;
+}
+.wordmark {
+  font-family: var(--title-font);
+  font-weight: 700;
+  letter-spacing: -0.035em;
+}
+.wordmark .agri {
+  color: var(--green-dark);
+}
+.wordmark .fresh {
+  color: var(--green);
+}
+.nav {
+  display: flex;
+  gap: 8px;
+}
+.nav button {
+  padding: 8px 14px;
+  color: var(--text);
+  font-size: 14px;
+  font-weight: 600;
+}
+.nav button:hover,
+.nav button.active {
+  background: var(--green-pale);
+  color: var(--green-dark);
+}
+.menu-button {
+  display: none; /* only shown on phones */
+}
+
+/* Footer */
+.footer {
+  background: var(--white);
+}
+.footer-inner {
+  min-height: 130px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 13px;
+}
+.footer .brand {
+  font-size: 16px;
+}
+.footer .logo {
+  width: 30px;
+  height: 30px;
+}
+.footer p {
+  margin-top: 8px;
+  font-size: 13px;
+}

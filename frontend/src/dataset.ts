@@ -1,26 +1,19 @@
-export type LocationType = "Farm" | "Market";
+// Loads the CSV file (public/data/agrifresh_master_dataset.csv) and turns it
+// into farms, markets and a lookup of temperatures for each connection.
 
 export type DatasetLocation = {
   id: string;
   name: string;
-  type: LocationType;
+  type: "Farm" | "Market";
   latitude: number;
   longitude: number;
-};
-
-export type RouteConnection = {
-  fromId: string;
-  toId: string;
-  distanceKm: number;
-  estimatedHours: number;
-  temperatureC: number | null;
 };
 
 export type AgriFreshDataset = {
   farms: DatasetLocation[];
   markets: DatasetLocation[];
-  connections: Map<string, RouteConnection>;
-  recordCount: number;
+  // Key is "fromId:toId". temperatureC is null when the CSV has no valid temperature.
+  connections: Map<string, { temperatureC: number | null }>;
 };
 
 const REQUIRED_COLUMNS = [
@@ -37,191 +30,129 @@ const REQUIRED_COLUMNS = [
   "distance_km",
   "estimated_hours",
   "temperature_c",
-] as const;
+];
 
+export function connectionKey(fromId: string, toId: string) {
+  return `${fromId}:${toId}`;
+}
+
+// Splits CSV text into rows of cells. Handles "quoted, values" and "" escapes.
 function parseCsv(text: string): string[][] {
   const rows: string[][] = [];
   let row: string[] = [];
-  let field = "";
-  let quoted = false;
+  let cell = "";
+  let insideQuotes = false;
 
-  for (let index = 0; index < text.length; index += 1) {
-    const character = text[index];
-    const next = text[index + 1];
+  const endCell = () => {
+    row.push(cell.trim());
+    cell = "";
+  };
+  const endRow = () => {
+    endCell();
+    if (row.some((value) => value !== "")) rows.push(row);
+    row = [];
+  };
 
-    if (character === '"') {
-      if (quoted && next === '"') {
-        field += '"';
-        index += 1;
-      } else {
-        quoted = !quoted;
-      }
-    } else if (character === "," && !quoted) {
-      row.push(field.trim());
-      field = "";
-    } else if ((character === "\n" || character === "\r") && !quoted) {
-      if (character === "\r" && next === "\n") index += 1;
-      row.push(field.trim());
-      if (row.some((value) => value !== "")) rows.push(row);
-      row = [];
-      field = "";
+  for (let i = 0; i < text.length; i++) {
+    const char = text[i];
+    if (char === '"' && insideQuotes && text[i + 1] === '"') {
+      cell += '"';
+      i++;
+    } else if (char === '"') {
+      insideQuotes = !insideQuotes;
+    } else if (char === "," && !insideQuotes) {
+      endCell();
+    } else if ((char === "\n" || char === "\r") && !insideQuotes) {
+      if (char === "\r" && text[i + 1] === "\n") i++;
+      endRow();
     } else {
-      field += character;
+      cell += char;
     }
   }
-
-  row.push(field.trim());
-  if (row.some((value) => value !== "")) rows.push(row);
+  endRow();
   return rows;
 }
 
-function parseLocationType(value: string, rowNumber: number): LocationType {
-  if (value === "Farm" || value === "Market") return value;
-  throw new Error(`Invalid location type "${value}" on CSV row ${rowNumber}.`);
-}
-
-function parseNonnegative(value: string, field: string, rowNumber: number): number {
+// Reads a number from a CSV cell and throws a helpful error if it is not valid.
+function readNumber(value: string, column: string, rowNumber: number, min: number, max = Infinity) {
   const number = Number(value);
-  if (!Number.isFinite(number) || number < 0) {
-    throw new Error(`Invalid ${field} value on CSV row ${rowNumber}.`);
-  }
-  return number;
-}
-
-function parseOptionalTemperature(value: string): number | null {
-  if (value.trim() === "") return null;
-  const number = Number(value);
-  return Number.isFinite(number) && number >= 0 ? number : null;
-}
-
-function parseCoordinate(
-  value: string,
-  field: string,
-  rowNumber: number,
-  minimum: number,
-  maximum: number,
-): number {
-  const number = Number(value);
-  if (!Number.isFinite(number) || number < minimum || number > maximum) {
-    throw new Error(`Invalid ${field} value on CSV row ${rowNumber}.`);
+  if (value === "" || !Number.isFinite(number) || number < min || number > max) {
+    throw new Error(`Invalid ${column} value on CSV row ${rowNumber}.`);
   }
   return number;
 }
 
 export function parseAgriFreshDataset(text: string): AgriFreshDataset {
-  const rows = parseCsv(text.replace(/^\uFEFF/, ""));
+  const rows = parseCsv(text.replace(/^﻿/, ""));
   if (rows.length < 2) throw new Error("The CSV dataset is empty.");
 
   const headers = rows[0];
-  const missingHeaders = REQUIRED_COLUMNS.filter((column) => !headers.includes(column));
-  if (missingHeaders.length) {
-    throw new Error(`CSV is missing required columns: ${missingHeaders.join(", ")}.`);
-  }
+  const missing = REQUIRED_COLUMNS.filter((column) => !headers.includes(column));
+  if (missing.length) throw new Error(`CSV is missing required columns: ${missing.join(", ")}.`);
 
-  const indexOf = (column: (typeof REQUIRED_COLUMNS)[number]) => headers.indexOf(column);
   const locations = new Map<string, DatasetLocation>();
-  const connections = new Map<string, RouteConnection>();
+  const connections: AgriFreshDataset["connections"] = new Map();
 
-  const addLocation = (
-    id: string,
-    name: string,
-    type: LocationType,
-    latitude: number,
-    longitude: number,
-    rowNumber: number,
-  ) => {
-    if (!id || !name) throw new Error(`Missing location ID or name on CSV row ${rowNumber}.`);
-    const existing = locations.get(id);
-    if (
-      existing &&
-      (existing.name !== name ||
-        existing.type !== type ||
-        existing.latitude !== latitude ||
-        existing.longitude !== longitude)
-    ) {
-      throw new Error(`Conflicting details for location ${id} on CSV row ${rowNumber}.`);
+  // Adds a location, or checks that a repeated location has the same details.
+  const addLocation = (location: DatasetLocation, rowNumber: number) => {
+    if (!location.id || !location.name) {
+      throw new Error(`Missing location ID or name on CSV row ${rowNumber}.`);
     }
-    locations.set(id, { id, name, type, latitude, longitude });
+    const saved = locations.get(location.id);
+    if (saved && JSON.stringify(saved) !== JSON.stringify(location)) {
+      throw new Error(`Conflicting details for location ${location.id} on CSV row ${rowNumber}.`);
+    }
+    locations.set(location.id, location);
   };
 
-  rows.slice(1).forEach((values, rowIndex) => {
-    const rowNumber = rowIndex + 2;
-    const fromId = values[indexOf("from_id")] ?? "";
-    const toId = values[indexOf("to_id")] ?? "";
-    const fromName = values[indexOf("from_name")] ?? "";
-    const toName = values[indexOf("to_name")] ?? "";
-    const fromType = parseLocationType(values[indexOf("from_type")] ?? "", rowNumber);
-    const toType = parseLocationType(values[indexOf("to_type")] ?? "", rowNumber);
-    const fromLatitude = parseCoordinate(
-      values[indexOf("from_latitude")] ?? "",
-      "from_latitude",
-      rowNumber,
-      -90,
-      90,
-    );
-    const fromLongitude = parseCoordinate(
-      values[indexOf("from_longitude")] ?? "",
-      "from_longitude",
-      rowNumber,
-      -180,
-      180,
-    );
-    const toLatitude = parseCoordinate(
-      values[indexOf("to_latitude")] ?? "",
-      "to_latitude",
-      rowNumber,
-      -90,
-      90,
-    );
-    const toLongitude = parseCoordinate(
-      values[indexOf("to_longitude")] ?? "",
-      "to_longitude",
-      rowNumber,
-      -180,
-      180,
-    );
+  rows.slice(1).forEach((cells, index) => {
+    const rowNumber = index + 2;
+    const row: Record<string, string> = {};
+    headers.forEach((header, i) => (row[header] = cells[i] ?? ""));
 
-    addLocation(fromId, fromName, fromType, fromLatitude, fromLongitude, rowNumber);
-    addLocation(toId, toName, toType, toLatitude, toLongitude, rowNumber);
+    // Read the "from" and "to" locations
+    const [from, to] = (["from", "to"] as const).map((side) => {
+      const type = row[`${side}_type`];
+      if (type !== "Farm" && type !== "Market") {
+        throw new Error(`Invalid location type "${type}" on CSV row ${rowNumber}.`);
+      }
+      const location: DatasetLocation = {
+        id: row[`${side}_id`],
+        name: row[`${side}_name`],
+        type,
+        latitude: readNumber(row[`${side}_latitude`], `${side}_latitude`, rowNumber, -90, 90),
+        longitude: readNumber(row[`${side}_longitude`], `${side}_longitude`, rowNumber, -180, 180),
+      };
+      addLocation(location, rowNumber);
+      return location;
+    });
 
-    const key = `${fromId}:${toId}`;
-    if (fromId === toId) throw new Error(`Self-connection ${key} is not allowed.`);
+    // Road numbers are checked here, but the app gets real ones from OSRM.
+    readNumber(row.distance_km, "distance_km", rowNumber, 0);
+    readNumber(row.estimated_hours, "estimated_hours", rowNumber, 0);
+
+    const key = connectionKey(from.id, to.id);
+    if (from.id === to.id) throw new Error(`Self-connection ${key} is not allowed.`);
     if (connections.has(key)) throw new Error(`Duplicate connection ${key} in the CSV.`);
 
-    connections.set(key, {
-      fromId,
-      toId,
-      distanceKm: parseNonnegative(values[indexOf("distance_km")] ?? "", "distance_km", rowNumber),
-      estimatedHours: parseNonnegative(
-        values[indexOf("estimated_hours")] ?? "",
-        "estimated_hours",
-        rowNumber,
-      ),
-      temperatureC: parseOptionalTemperature(values[indexOf("temperature_c")] ?? ""),
-    });
+    // A missing or invalid temperature is allowed. That route is shown as "Unavailable".
+    const temperature = Number(row.temperature_c);
+    const validTemperature = row.temperature_c !== "" && Number.isFinite(temperature) && temperature >= 0;
+    connections.set(key, { temperatureC: validTemperature ? temperature : null });
   });
 
-  const allLocations = [...locations.values()];
-  const farms = allLocations
-    .filter((location) => location.type === "Farm")
-    .sort((a, b) => a.id.localeCompare(b.id));
-  const markets = allLocations
-    .filter((location) => location.type === "Market")
-    .sort((a, b) => a.id.localeCompare(b.id));
-
+  const all = [...locations.values()].sort((a, b) => a.id.localeCompare(b.id));
+  const farms = all.filter((location) => location.type === "Farm");
+  const markets = all.filter((location) => location.type === "Market");
   if (!farms.length || !markets.length) {
     throw new Error("The CSV must include at least one farm and one market.");
   }
 
-  return { farms, markets, connections, recordCount: rows.length - 1 };
+  return { farms, markets, connections };
 }
 
 export async function loadAgriFreshDataset(): Promise<AgriFreshDataset> {
   const response = await fetch(`${import.meta.env.BASE_URL}data/agrifresh_master_dataset.csv`);
   if (!response.ok) throw new Error(`Dataset request failed (${response.status}).`);
   return parseAgriFreshDataset(await response.text());
-}
-
-export function connectionKey(fromId: string, toId: string) {
-  return `${fromId}:${toId}`;
 }

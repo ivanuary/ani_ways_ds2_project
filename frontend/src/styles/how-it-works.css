@@ -1,0 +1,130 @@
+/* ---------- 8. How it works page ---------- */
+
+.how-layout {
+  padding: 70px 0 90px;
+}
+.how-layout section {
+  margin-bottom: 56px;
+  scroll-margin-top: 100px;
+}
+.how-layout h2 {
+  font-size: 25px;
+}
+.how-layout p {
+  margin-top: 13px;
+  line-height: 1.75;
+}
+.intro {
+  max-width: 680px;
+  margin: 18px 0 28px;
+  font-size: 17px;
+  line-height: 1.7;
+}
+.section h1 {
+  font-size: 44px;
+}
+
+.example {
+  margin-top: 22px;
+  padding: 18px;
+  background: var(--green-pale);
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+.example span {
+  color: var(--muted);
+  font-size: 11px;
+}
+.example strong {
+  color: var(--green-dark);
+  font-size: 22px;
+}
+.big-formula {
+  margin-top: 22px;
+  padding: 18px;
+  background: var(--green-pale); /* same as the definitions box below */
+  color: var(--ink);
+  overflow-x: auto;
+}
+/* Same look as the "4! = 4 × 3 × 2 × 1 = 24 routes" example */
+.big-formula code {
+  color: var(--green-dark);
+  font-size: 22px;
+  font-weight: 700;
+}
+.definitions {
+  margin-top: 20px;
+  display: grid;
+  grid-template-columns: 50px 1fr;
+  gap: 14px 15px;
+  padding: 18px;
+  background: var(--green-pale);
+}
+.definitions dt {
+  color: var(--green-dark);
+  font-weight: 700;
+}
+.definitions dd {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.5;
+}
+.rules,
+.bullets {
+  margin: 22px 0 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 10px;
+  color: var(--text);
+  font-size: 13px;
+}
+.rules {
+  counter-reset: rule;
+}
+.rules li {
+  position: relative;
+  padding-left: 22px; /* wrapped lines stay lined up after the number */
+  line-height: 1.65;
+  counter-increment: rule;
+}
+.rules li::before {
+  content: counter(rule) "."; /* plain text numbers: 1. 2. 3. 4. */
+  position: absolute;
+  left: 0;
+}
+.bullets li {
+  position: relative;
+  padding-left: 16px; /* wrapped lines stay lined up after the bullet */
+  line-height: 1.65;
+}
+.bullets li::before {
+  content: "•"; /* a plain text bullet */
+  position: absolute;
+  left: 0;
+}
+.pseudocode {
+  margin-top: 22px;
+  background: var(--green-pale);
+}
+.pseudocode summary {
+  padding: 16px 18px;
+  color: var(--green-dark);
+  font-size: 14px;
+  font-weight: 650;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  list-style: none; /* hides the triangle */
+}
+.pseudocode summary::-webkit-details-marker {
+  display: none; /* hides the triangle in Safari */
+}
+.pseudocode pre {
+  padding: 0 18px 18px;
+  overflow-x: auto;
+  font-family: var(--body-font);
+  font-size: 12px;
+  line-height: 1.7;
+}

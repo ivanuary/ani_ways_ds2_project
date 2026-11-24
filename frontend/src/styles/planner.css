@@ -1,0 +1,184 @@
+/* ---------- 5. Planner page ---------- */
+
+.page {
+  padding: 54px 0 88px;
+}
+.page-header {
+  margin-bottom: 26px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+}
+.page-subtitle {
+  margin: 6px 0 28px;
+}
+.page-header .page-subtitle {
+  margin-bottom: 0;
+}
+/* The main page heading keeps the title font; headings inside the cards use Inter */
+.planner h2,
+.planner h3 {
+  font-family: var(--body-font);
+  letter-spacing: -0.02em;
+}
+
+.stepper {
+  margin-bottom: 24px;
+  padding: 20px 24px;
+  background: var(--white);
+  display: flex;
+}
+.stepper div {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  color: var(--muted);
+  font-size: 13px;
+}
+.stepper span {
+  width: 27px;
+  height: 27px;
+  margin-right: 9px;
+  background: var(--green-pale);
+  display: grid;
+  place-items: center;
+  font-size: 12px;
+}
+.stepper .done {
+  color: var(--green-dark);
+}
+.stepper .done span {
+  background: var(--green);
+  color: var(--white);
+}
+
+.form-card {
+  margin-top: 0;
+  padding: 32px;
+}
+.form-card h2 {
+  font-size: 21px;
+}
+.form-card h3 {
+  font-size: 17px;
+}
+.form-card .field + .card-heading {
+  margin-top: 30px;
+}
+
+.market-option {
+  min-height: 74px;
+  padding: 14px;
+  background: var(--cream);
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+  cursor: pointer;
+}
+.market-option:hover,
+.market-option.selected {
+  background: var(--green-pale);
+}
+.market-option.disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+.market-option strong,
+.market-option small {
+  display: block;
+  font-size: 13px;
+}
+.market-option small {
+  margin-top: 5px;
+  color: var(--text);
+  font-size: 11px;
+}
+/* Custom checkbox */
+.market-option input {
+  appearance: none;
+  width: 17px;
+  height: 17px;
+  margin-top: 2px;
+  padding: 0;
+  border: 1px solid var(--green-dark); /* the outline */
+  background: var(--white);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+.market-option input::before {
+  content: "✓";
+  color: var(--white);
+  font-size: 12px;
+  font-weight: 800;
+  opacity: 0;
+}
+.market-option input:checked {
+  background: var(--green);
+}
+.market-option input:checked::before {
+  opacity: 1;
+}
+.market-option input:checked:focus-visible {
+  background: var(--green);
+}
+
+.callout {
+  margin-top: 22px;
+  padding: 17px;
+  background: var(--green-pale);
+  color: var(--green-dark);
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-size: 14px;
+}
+.callout .symbol {
+  min-width: 38px;
+  height: 38px;
+  padding: 0 10px;
+  background: var(--green-light);
+  font-size: 16px;
+}
+.form-buttons {
+  margin-top: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.review {
+  padding: 24px;
+  background: var(--green-pale);
+}
+.review,
+.review * {
+  font-size: 14px;
+  line-height: 1.55;
+}
+.review-title {
+  margin-bottom: 16px;
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+}
+.review-title strong {
+  font-size: 20px;
+  font-weight: 700;
+}
+.review dl {
+  display: grid;
+  grid-template-columns: 170px 1fr;
+  gap: 12px 20px;
+}
+.review dt {
+  color: var(--muted);
+}
+.review dd {
+  color: var(--ink);
+  font-weight: 600;
+}
+.review p {
+  margin-top: 16px;
+}
