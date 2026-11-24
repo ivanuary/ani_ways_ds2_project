@@ -3,11 +3,15 @@ package edu.wilgabmelleocath.ds2_project;
 import java.util.ArrayList;
 import java.util.List;
 
+/* Note: Check this agains since this isn't really the main logic, but an accessory
+to be used for the frontend */
+
+
 // Scores EVERY stop order (not just the best one) so the frontend can show and compare them all.
 // Uses the same CSV data (DataLoader) and the same alpha/beta as FreshnessCalculator.
 public class RouteEvaluator {
 
-    public record Stop(
+    public record Stop( // Represents a single stop in a route, including its id, distance, travel time, temperature, freshness before and after the leg, and whether it meets the freshness threshold.
             String id,
             double distanceKm,
             double hours,
@@ -19,7 +23,7 @@ public class RouteEvaluator {
             boolean passing
     ) {}
 
-    public record Route(
+    public record Route( // Represents a complete route, including the order of stops, details of each stop, total distance, total travel time, final freshness, and whether all stops meet the freshness threshold.
             List<String> order,     // market ids, in visiting order (the farm is not included)
             List<Stop> stops,
             double totalKm,
@@ -29,13 +33,13 @@ public class RouteEvaluator {
             String firstFailing     // id of the first stop below the threshold, or null
     ) {}
 
-    public record Result(double alpha, double beta, List<Route> routes) {}
+    public record Result(double alpha, double beta, List<Route> routes) {} // Represents the result of evaluating all possible routes, including the alpha and beta values used for freshness calculations and a list of all evaluated routes.
 
     private final DataLoader data;
 
     public RouteEvaluator(DataLoader data) {
         this.data = data;
-    }
+    } // Uses the same CSV data (DataLoader) and the same alpha/beta as FreshnessCalculator.
 
     public Result evaluate(String start, List<String> markets, double threshold) {
         List<Route> routes = new ArrayList<>();
