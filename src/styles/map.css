@@ -1,0 +1,78 @@
+/* ---------- 7. Map ---------- */
+
+.map {
+  overflow: hidden;
+  background: var(--cream);
+}
+.map-canvas,
+.map-loading {
+  height: 430px;
+}
+.map-canvas {
+  background: var(--green-pale);
+  font-family: var(--body-font);
+}
+.map-loading {
+  background: var(--cream);
+  display: grid;
+  place-items: center;
+  font-size: 13px;
+}
+.map-note {
+  padding: 10px 13px;
+  background: var(--white);
+  color: var(--text);
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  font-size: 11px;
+}
+.map-note.error {
+  background: var(--red-light);
+  color: var(--red);
+}
+.map-marker-wrapper {
+  background: transparent;
+}
+.map-marker {
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  font-size: 12px;
+  font-weight: 800;
+}
+.map-marker.farm {
+  background: var(--green);
+  color: var(--white);
+}
+.map-marker.passing {
+  background: var(--green-light);
+  color: var(--green-dark);
+}
+.map-marker.failing {
+  background: var(--red-light);
+  color: var(--red);
+}
+.map-popup {
+  min-width: 170px;
+  display: grid;
+  gap: 4px;
+}
+.map-popup strong {
+  color: var(--green-dark);
+  font-size: 11px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+.map-popup span {
+  font-size: 12px;
+}
+
+/* Leaflet's own zoom buttons and popups are square too */
+.map-canvas .leaflet-bar,
+.map-canvas .leaflet-bar a,
+.map-canvas .leaflet-popup-content-wrapper,
+.map-canvas .leaflet-popup-tip {
+  border-radius: 0;
+}
