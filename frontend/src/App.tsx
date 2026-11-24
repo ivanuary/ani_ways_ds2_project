@@ -1,8 +1,8 @@
 import { useEffect, useState } from "react";
 import { loadAgriFreshDataset, type AgriFreshDataset } from "./dataset";
-import { getRoutingMatrix, type RoutingMatrix } from "./osrm";
-import { emptyPlan, getSelectedMarkets, type Plan } from "./planner";
-import { Logo, Wordmark, type Page } from "./components/Shared";
+import { fetchRoutes, type Coefficients } from "./api";
+import { emptyPlan, type Plan, type Route } from "./planner";
+import { Wordmark, type Page } from "./components/Shared";
 import Home from "./pages/Home";
 import Planner from "./pages/Planner";
 import Results from "./pages/Results";
@@ -21,15 +21,19 @@ export default function App() {
 
   // The plan being edited, and the plan that was last calculated
   const [plan, setPlan] = useState<Plan>(emptyPlan);
-  const [results, setResults] = useState<{ plan: Plan; routing: RoutingMatrix } | null>(null);
+  const [results, setResults] = useState<{
+    plan: Plan;
+    routes: Route[];
+    coefficients: Coefficients;
+  } | null>(null);
 
-  // CSV data and road data loading state
+  // Dataset (from the backend) and route calculation state
   const [dataset, setDataset] = useState<AgriFreshDataset | null>(null);
   const [datasetError, setDatasetError] = useState("");
   const [processing, setProcessing] = useState(false);
   const [routingError, setRoutingError] = useState("");
 
-  // Load the CSV once when the app opens
+  // Load the dataset from the backend once when the app opens
   useEffect(() => {
     loadAgriFreshDataset()
       .then(setDataset)
@@ -56,22 +60,22 @@ export default function App() {
     goTo("planner");
   };
 
-  // Get road data from OSRM, then show the results
+  // Ask the backend to score every stop order, then show the results
   const runPlan = async () => {
     if (!dataset) return;
     setProcessing(true);
     setRoutingError("");
     try {
-      const farm = dataset.farms.find((item) => item.id === plan.farmId);
-      const markets = getSelectedMarkets(plan, dataset);
-      if (!farm || markets.length < 2) throw new Error("Select a farm and at least two markets.");
+      if (!plan.farmId || plan.marketIds.length < 2) {
+        throw new Error("Select a farm and at least two markets.");
+      }
 
-      const routing = await getRoutingMatrix([farm, ...markets]);
-      setResults({ plan, routing });
+      const { routes, coefficients } = await fetchRoutes(plan, dataset);
+      setResults({ plan, routes, coefficients });
       goTo("results");
     } catch (error) {
       setRoutingError(
-        error instanceof Error ? error.message : "Road routing could not be completed.",
+        error instanceof Error ? error.message : "The routes could not be calculated.",
       );
     } finally {
       setProcessing(false);
@@ -83,7 +87,6 @@ export default function App() {
       <header className="header">
         <div className="container header-inner">
           <button className="brand" onClick={() => goTo("home")} aria-label="AgriFresh home">
-            <Logo />
             <Wordmark />
           </button>
           <button
@@ -129,7 +132,8 @@ export default function App() {
         {page === "results" && results && dataset && (
           <Results
             plan={results.plan}
-            routing={results.routing}
+            routes={results.routes}
+            coefficients={results.coefficients}
             dataset={dataset}
             onEdit={() => {
               setPlan(results.plan);
@@ -142,9 +146,7 @@ export default function App() {
 
         {page === "comparison" && results && dataset && (
           <Comparison
-            plan={results.plan}
-            routing={results.routing}
-            dataset={dataset}
+            routes={results.routes}
             onBack={() => goTo("results")}
           />
         )}
@@ -156,11 +158,9 @@ export default function App() {
         <div className="container footer-inner">
           <div>
             <div className="brand">
-              <Logo />
               <Wordmark />
             </div>
           </div>
-          <p>Simple route planning for fresher deliveries.</p>
         </div>
       </footer>
     </div>

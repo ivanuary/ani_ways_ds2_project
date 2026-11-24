@@ -36,6 +36,10 @@ react(),
       host: process.env.FIGMA_DEV_SERVER_HOST || '0.0.0.0',
       port: parseInt(process.env.PORT || '8443'),
       strictPort: true,
+      // Send API calls to the Spring Boot backend (run it on port 8080).
+      proxy: {
+        '/api': process.env.BACKEND_URL || 'http://localhost:8080',
+      },
       watch: {
         ignored: [
           '**/.figma/**',

@@ -1,11 +1,8 @@
-import { lazy, Suspense, useMemo } from "react";
+import { lazy, Suspense } from "react";
 import type { AgriFreshDataset } from "../dataset";
-import type { RoutingMatrix } from "../osrm";
+import type { Coefficients } from "../api";
 import {
   STARTING_FRESHNESS,
-  TEMPERATURE_DECAY_COEFFICIENT,
-  TIME_DECAY_COEFFICIENT,
-  calculateRoutes,
   factorial,
   formatNumber,
   rankRoutes,
@@ -19,15 +16,23 @@ const RouteMap = lazy(() => import("../RouteMap"));
 
 type ResultsProps = {
   plan: Plan;
-  routing: RoutingMatrix;
+  routes: Route[];
+  coefficients: Coefficients;
   dataset: AgriFreshDataset;
   onEdit: () => void;
   onCompare: () => void;
   onNew: () => void;
 };
 
-export default function Results({ plan, routing, dataset, onEdit, onCompare, onNew }: ResultsProps) {
-  const routes = useMemo(() => calculateRoutes(plan, dataset, routing), [plan, dataset, routing]);
+export default function Results({
+  plan,
+  routes,
+  coefficients,
+  dataset,
+  onEdit,
+  onCompare,
+  onNew,
+}: ResultsProps) {
   const ranked = rankRoutes(routes);
   const best = ranked[0];
   const hasPassing = Boolean(best?.passing);
@@ -42,7 +47,7 @@ export default function Results({ plan, routing, dataset, onEdit, onCompare, onN
       route.totalHours === best.totalHours,
   ).length;
 
-  // Case 1: no route has complete road and temperature data
+  // Case 1: no route has complete distance and temperature data
   if (!best) {
     const leg = routes.find((route) => route.missingLeg)?.missingLeg;
     return (
@@ -62,10 +67,10 @@ export default function Results({ plan, routing, dataset, onEdit, onCompare, onN
           <div className="notice">
             <span className="notice-icon">!</span>
             <div>
-              <h2>No route has complete road and temperature data.</h2>
+              <h2>No route has complete distance and temperature data.</h2>
               <p>
                 The affected connection {leg ? `is ${leg.from} → ${leg.to}` : "could not be identified"}.
-                No fallback {leg?.reason === "routing" ? "road data" : "temperature"} was used.
+                No fallback {leg?.reason === "routing" ? "distance" : "temperature"} data was used.
               </p>
               <span className="status unavailable">Unavailable</span>
             </div>
@@ -96,7 +101,7 @@ export default function Results({ plan, routing, dataset, onEdit, onCompare, onN
         <div className="page-header">
           <div>
             <h1>Delivery Results</h1>
-            <p className="page-subtitle">OSRM road estimates with CSV temperature data</p>
+            <p className="page-subtitle">Distance, travel time and temperature from the AgriFresh dataset</p>
           </div>
           <div className="button-row no-print">
             <button className="button secondary small" onClick={onEdit}>
@@ -139,8 +144,8 @@ export default function Results({ plan, routing, dataset, onEdit, onCompare, onN
           {tiedCount > 1 && <p className="small-note">{tiedCount} routes are equally recommended.</p>}
 
           <div className="stats">
-            <Stat label="Total road distance" value={`${formatNumber(best.totalDistance)} km`} />
-            <Stat label="Estimated road time" value={`${formatNumber(best.totalHours)} hours`} />
+            <Stat label="Total distance" value={`${formatNumber(best.totalDistance)} km`} />
+            <Stat label="Estimated travel time" value={`${formatNumber(best.totalHours)} hours`} />
             <Stat label="Estimated final freshness" value={`${formatNumber(best.finalQuality)}%`} />
             <Stat label="Routes evaluated" value={routes.length} />
           </div>
@@ -152,7 +157,7 @@ export default function Results({ plan, routing, dataset, onEdit, onCompare, onN
               <div>
                 <h2>{hasPassing ? "Recommended route map" : "Best available route map"}</h2>
               </div>
-              <span className="badge neutral">OSRM route</span>
+              <span className="badge neutral">Road map</span>
             </div>
             <Suspense fallback={<div className="map-loading">Loading road map…</div>}>
               <RouteMap farm={farm} stops={best.stops} />
@@ -181,8 +186,8 @@ export default function Results({ plan, routing, dataset, onEdit, onCompare, onN
               <thead>
                 <tr>
                   <th>Stop</th>
-                  <th>Road distance</th>
-                  <th>Road time</th>
+                  <th>Distance</th>
+                  <th>Travel time</th>
                   <th>Temperature</th>
                   <th>Quality loss</th>
                   <th>Remaining</th>
@@ -214,7 +219,7 @@ export default function Results({ plan, routing, dataset, onEdit, onCompare, onN
           </div>
         </section>
 
-        <Calculations route={best} marketCount={plan.marketIds.length} />
+        <Calculations route={best} marketCount={plan.marketIds.length} coefficients={coefficients} />
 
         <div className="button-row no-print">
           <button className="button primary" onClick={onCompare}>
@@ -264,7 +269,16 @@ function QualityChart({ route, threshold }: { route: Route; threshold: number })
 }
 
 // The "View Calculations" section: formulas and the numbers plugged into them
-function Calculations({ route, marketCount }: { route: Route; marketCount: number }) {
+function Calculations({
+  route,
+  marketCount,
+  coefficients,
+}: {
+  route: Route;
+  marketCount: number;
+  coefficients: Coefficients;
+}) {
+  const { alpha, beta } = coefficients;
   return (
     <details className="card calculations">
       <summary>View Calculations</summary>
@@ -282,7 +296,7 @@ function Calculations({ route, marketCount }: { route: Route; marketCount: numbe
           <code>Q(0) = {STARTING_FRESHNESS}</code>
           <code>Q(k) = Q(k−1) − [α × travel hours(k) + β × temperature(k)]</code>
           <code>
-            α = {TIME_DECAY_COEFFICIENT} · β = {TEMPERATURE_DECAY_COEFFICIENT}
+            α = {alpha} · β = {beta}
           </code>
         </div>
       </div>
@@ -294,8 +308,8 @@ function Calculations({ route, marketCount }: { route: Route; marketCount: numbe
               {index + 1}. {stop.market.name}
             </strong>
             <code>
-              Q({index + 1}) = {formatNumber(stop.previous)} − [({TIME_DECAY_COEFFICIENT} ×{" "}
-              {formatNumber(stop.hours)}) + ({TEMPERATURE_DECAY_COEFFICIENT} ×{" "}
+              Q({index + 1}) = {formatNumber(stop.previous)} − [({alpha} ×{" "}
+              {formatNumber(stop.hours)}) + ({beta} ×{" "}
               {formatNumber(stop.temperature)})]
             </code>
             <code>

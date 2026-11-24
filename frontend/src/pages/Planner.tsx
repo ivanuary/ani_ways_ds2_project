@@ -200,7 +200,7 @@ export default function Planner(props: PlannerProps) {
               <div className="card-heading">
                 <div>
                   <h2>Review</h2>
-                  <p>Road distance and travel time will be retrieved from OSRM.</p>
+                  <p>Distance, travel time and temperature come from the AgriFresh dataset.</p>
                 </div>
                 {missingConnections.length > 0 && <span className="badge error">Connections missing</span>}
               </div>
@@ -244,7 +244,7 @@ export default function Planner(props: PlannerProps) {
 
               <FormButtons
                 backLabel="Back"
-                nextLabel={processing ? "Retrieving road data…" : "Find Best Route"}
+                nextLabel={processing ? "Calculating routes…" : "Find Best Route"}
                 onBack={() => goToStep(2)}
                 onNext={onRun}
                 nextDisabled={processing || missingConnections.length > 0 || !dataset}

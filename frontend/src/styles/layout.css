@@ -47,18 +47,6 @@ main {
   gap: 10px;
   font-size: 19px;
 }
-.logo {
-  width: 34px;
-  height: 34px;
-  background: var(--green-pale);
-  color: var(--green-dark);
-  display: grid;
-  place-items: center;
-}
-.logo svg {
-  width: 22px;
-  height: 22px;
-}
 .wordmark {
   font-family: var(--title-font);
   font-weight: 700;
@@ -97,15 +85,11 @@ main {
   min-height: 130px;
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: center;
   font-size: 13px;
 }
 .footer .brand {
-  font-size: 16px;
-}
-.footer .logo {
-  width: 30px;
-  height: 30px;
+  font-size: 30px;
 }
 .footer p {
   margin-top: 8px;

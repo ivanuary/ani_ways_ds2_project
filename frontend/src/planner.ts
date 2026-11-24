@@ -1,6 +1,6 @@
-// The delivery math: try every stop order and estimate freshness at each stop.
+// Shared types and helpers for delivery plans. The route math itself (every stop order and the
+// freshness at each stop) runs on the Spring Boot backend; see api.ts.
 import { connectionKey, type AgriFreshDataset, type DatasetLocation } from "./dataset";
-import type { RoutingMatrix } from "./osrm";
 
 export type Plan = {
   farmId: string;
@@ -29,13 +29,15 @@ export type Route = {
   totalDistance: number;
   totalHours: number;
   finalQuality: number;
-  available: boolean; // false when road or temperature data is missing
+  available: boolean; // always true now: the backend dataset has every connection
   passing: boolean; // true when every stop stays at or above the threshold
   firstFailing?: DatasetLocation;
   missingLeg?: { from: string; to: string; reason: "temperature" | "routing" };
 };
 
-export const STARTING_FRESHNESS = 100;
+export const STARTING_FRESHNESS = 100; // matches Q(0) on the backend
+// Shown on the static "How It Works" page only. They must match ALPHA and BETA in the backend's
+// FreshnessCalculator.java. Results use the values the backend sends back.
 export const TIME_DECAY_COEFFICIENT = 1.5; // points lost per travel hour
 export const TEMPERATURE_DECAY_COEFFICIENT = 0.1; // points lost per °C on each leg
 
@@ -54,17 +56,6 @@ const round = (value: number) => Math.round(value * 100) / 100;
 
 // 12 -> "12", 12.3456 -> "12.35"
 export const formatNumber = (value: number) => String(round(value));
-
-// Every possible ordering of a list. [A, B] -> [[A, B], [B, A]]
-function permutations<T>(items: T[]): T[][] {
-  if (items.length <= 1) return [items];
-  const result: T[][] = [];
-  items.forEach((item, index) => {
-    const others = items.filter((_, i) => i !== index);
-    permutations(others).forEach((rest) => result.push([item, ...rest]));
-  });
-  return result;
-}
 
 export function findLocation(dataset: AgriFreshDataset, id: string) {
   return [...dataset.farms, ...dataset.markets].find((location) => location.id === id);
@@ -87,78 +78,6 @@ export function getMissingConnections(plan: Plan, dataset: AgriFreshDataset) {
     }
   }
   return missing;
-}
-
-// ---------- Main calculation ----------
-
-// Q(k) = Q(k-1) - [ α × travel hours + β × temperature ]
-export function calculateRoutes(
-  plan: Plan,
-  dataset: AgriFreshDataset,
-  routing: RoutingMatrix,
-): Route[] {
-  const threshold = Number(plan.threshold);
-  const markets = getSelectedMarkets(plan, dataset);
-
-  return permutations(markets).map((order) => {
-    const stops: Stop[] = [];
-    let missingLeg: Route["missingLeg"];
-    let quality = STARTING_FRESHNESS;
-    let totalDistance = 0;
-    let totalHours = 0;
-    let fromId = plan.farmId;
-
-    for (const market of order) {
-      const key = connectionKey(fromId, market.id);
-      const temperature = dataset.connections.get(key)?.temperatureC ?? null;
-      const road = routing.legs[key];
-
-      // Without both numbers the route cannot be scored, so stop here.
-      if (temperature === null || !road) {
-        missingLeg = {
-          from: findLocation(dataset, fromId)?.name ?? fromId,
-          to: market.name,
-          reason: temperature === null ? "temperature" : "routing",
-        };
-        break;
-      }
-
-      const previous = quality;
-      const timeLoss = TIME_DECAY_COEFFICIENT * road.hours;
-      const temperatureLoss = TEMPERATURE_DECAY_COEFFICIENT * temperature;
-      const loss = timeLoss + temperatureLoss;
-      quality = previous - loss;
-      totalDistance += road.distanceKm;
-      totalHours += road.hours;
-
-      stops.push({
-        market,
-        previous,
-        distanceKm: road.distanceKm,
-        hours: road.hours,
-        temperature,
-        timeLoss,
-        temperatureLoss,
-        loss,
-        quality,
-        passing: quality >= threshold,
-      });
-      fromId = market.id;
-    }
-
-    const firstFailing = stops.find((stop) => !stop.passing)?.market;
-    return {
-      order,
-      stops,
-      totalDistance: round(totalDistance),
-      totalHours: round(totalHours),
-      finalQuality: round(quality),
-      available: !missingLeg,
-      passing: !missingLeg && !firstFailing,
-      firstFailing,
-      missingLeg,
-    };
-  });
 }
 
 // Best route first: passing routes, then higher freshness, then shorter time.

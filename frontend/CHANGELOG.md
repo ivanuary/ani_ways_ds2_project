@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+### Backend integration
+
+- Replaced the frontend CSV and in-browser route calculation with the Spring Boot backend (`/api/dataset`, `/api/routes`). See CHG-0011.
+- Deleted `public/data/agrifresh_master_dataset.csv`; the backend's `locations.csv` and `paths.csv` are the only data source.
+- OSRM now only draws the map's road line; distance, travel time and temperature come from the backend dataset.
+- Added a Vite `/api` proxy to `http://localhost:8080`.
+
 ### Added
 
 - Added `agrifresh_master_dataset.csv` as the application's static route dataset.

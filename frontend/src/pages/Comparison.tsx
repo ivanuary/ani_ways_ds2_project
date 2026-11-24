@@ -1,7 +1,5 @@
-import { Fragment, useMemo, useState } from "react";
-import type { AgriFreshDataset } from "../dataset";
-import type { RoutingMatrix } from "../osrm";
-import { calculateRoutes, formatNumber, type Plan, type Route } from "../planner";
+import { Fragment, useState } from "react";
+import { formatNumber, type Route } from "../planner";
 
 type Filter = "all" | "passing" | "rejected" | "unavailable";
 
@@ -24,20 +22,17 @@ function sortRoutes(routes: Route[]) {
 function getProblem(route: Route) {
   if (route.missingLeg) {
     const { reason, from, to } = route.missingLeg;
-    return `${reason === "routing" ? "Road data unavailable" : "Missing temperature"}: ${from} → ${to}`;
+    return `${reason === "routing" ? "Distance data unavailable" : "Missing temperature"}: ${from} → ${to}`;
   }
   return `First below threshold: ${route.firstFailing?.name}`;
 }
 
 type ComparisonProps = {
-  plan: Plan;
-  routing: RoutingMatrix;
-  dataset: AgriFreshDataset;
+  routes: Route[];
   onBack: () => void;
 };
 
-export default function Comparison({ plan, routing, dataset, onBack }: ComparisonProps) {
-  const routes = useMemo(() => calculateRoutes(plan, dataset, routing), [plan, dataset, routing]);
+export default function Comparison({ routes, onBack }: ComparisonProps) {
   const [filter, setFilter] = useState<Filter>("all");
   const [openRow, setOpenRow] = useState<number | null>(0);
 

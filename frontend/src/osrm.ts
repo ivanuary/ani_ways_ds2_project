@@ -1,13 +1,7 @@
-// Talks to the free OSRM routing service to get real road distance, travel time
-// and the road line drawn on the map. Results are cached for 24 hours.
-import { connectionKey, type DatasetLocation } from "./dataset";
-
-export type RoutingLeg = { distanceKm: number; hours: number };
-
-export type RoutingMatrix = {
-  // Key is "fromId:toId". null means OSRM found no road between the two places.
-  legs: Record<string, RoutingLeg | null>;
-};
+// Talks to the free OSRM routing service for the road line drawn on the map only.
+// Distances, travel times and temperatures come from the backend, not from OSRM.
+// Results are cached for 24 hours.
+import type { DatasetLocation } from "./dataset";
 
 type Coordinate = [number, number]; // [longitude, latitude]
 
@@ -96,40 +90,6 @@ const toCoordinates = (places: DatasetLocation[]) =>
 const toKey = (places: DatasetLocation[]) => places.map((place) => place.id).join("-");
 
 // ---------- Public functions ----------
-
-// Road distance and travel time between every pair of places.
-export function getRoutingMatrix(places: DatasetLocation[]): Promise<RoutingMatrix> {
-  if (places.length < 2) throw new Error("At least two locations are required for routing.");
-
-  return cached(`table:${toKey(places)}`, async () => {
-    const url = `${OSRM_URL}/table/v1/driving/${toCoordinates(places)}?annotations=duration,distance`;
-    const data = await fetchJson<{
-      code?: string;
-      message?: string;
-      durations?: (number | null)[][];
-      distances?: (number | null)[][];
-    }>(url);
-
-    const { durations, distances } = data;
-    if (data.code !== "Ok" || !durations || !distances) {
-      throw new Error(data.message || "Road distance and duration data are unavailable.");
-    }
-
-    const legs: RoutingMatrix["legs"] = {};
-    places.forEach((from, i) => {
-      places.forEach((to, j) => {
-        if (i === j) return;
-        const seconds = durations[i]?.[j];
-        const meters = distances[i]?.[j];
-        legs[connectionKey(from.id, to.id)] =
-          typeof seconds === "number" && typeof meters === "number"
-            ? { hours: seconds / 3600, distanceKm: meters / 1000 }
-            : null;
-      });
-    });
-    return { legs };
-  });
-}
 
 // The road line (list of coordinates) that goes through all the places in order.
 export function getRouteLine(places: DatasetLocation[]): Promise<Coordinate[]> {

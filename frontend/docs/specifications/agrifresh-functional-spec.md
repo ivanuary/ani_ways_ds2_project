@@ -6,14 +6,14 @@ AgriFresh compares all complete visiting orders for a small set of market destin
 
 ## Data Source
 
-The application uses `public/data/agrifresh_master_dataset.csv` as the source of:
+The application uses the Spring Boot backend's `locations.csv` and `paths.csv` (loaded by
+`DataLoader`) as the source of:
 
-- Farms and markets
-- Journey temperatures
+- Farms and markets, with coordinates for the map
+- Distance and journey temperature for each connection
 
-Locations are matched by ID. Display names are never used as lookup keys.
-Farm and market coordinates are also loaded from the CSV for road-map visualization and OSRM
-routing requests.
+The frontend reads them through `GET /api/dataset`. Locations are matched by ID. Display names are never used as lookup keys.
+Travel time is distance / 50 km/h. OSRM is used only to draw the road line on the map.
 
 ## Planner
 
@@ -41,13 +41,13 @@ routing requests.
 1. Generate every permutation of selected markets.
 2. Start each route at the selected farm.
 3. Look up each directed leg by `from_id:to_id`.
-4. Retrieve road distance and duration from the cached OSRM Table response.
-5. Retrieve `temperature_c` independently from the CSV for every leg.
-6. If a leg has no valid routing or temperature data, mark that route unavailable and continue.
-7. Sum OSRM road distance and duration for complete routes.
-8. Recursively calculate freshness using OSRM travel hours and the leg's CSV temperature.
+4. Retrieve distance and travel time (distance / 50 km/h) from the dataset for every leg.
+5. Retrieve the leg's temperature from the dataset.
+6. The backend scores every order (`GET /api/routes`); the frontend only displays the result.
+7. Sum distance and travel time for complete routes.
+8. Recursively calculate freshness using the leg's travel hours and temperature.
 9. Reject a complete route if freshness falls below the threshold at any stop.
-10. Rank passing routes by final freshness, then OSRM travel time.
+10. Rank passing routes by final freshness, then travel time.
 11. Do not add a return leg.
 
 Users never enter, select, or confirm a route temperature.

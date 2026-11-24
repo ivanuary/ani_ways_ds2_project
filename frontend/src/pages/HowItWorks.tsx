@@ -12,7 +12,7 @@ const rules = [
 ];
 
 const limitations = [
-  "OSRM road times are estimates and may differ from live conditions.",
+  "Travel times are estimated from dataset distances at a fixed average speed and may differ from live conditions.",
   "The linear quality model is simplified and is not a food-safety assessment.",
   "The application does not guarantee zero spoilage.",
   "Live traffic, delivery windows, truck capacity, loading time, and return trips are outside this prototype.",
@@ -34,7 +34,7 @@ export default function HowItWorks() {
         <div className="container narrow">
           <h1>How AgriFresh works</h1>
           <p className="intro">
-            Select farms and markets from the included dataset. AgriFresh then checks market orders
+            Select farms and markets from the AgriFresh dataset. AgriFresh then checks market orders
             and calculates quality one stop at a time.
           </p>
         </div>
@@ -46,8 +46,9 @@ export default function HowItWorks() {
             <div>
               <h2>1. The delivery problem</h2>
               <p>
-                Different stop orders create different travel times and quality estimates. Distance,
-                road distance and time come from OSRM, while temperature comes from the CSV dataset.
+                Different stop orders create different travel times and quality estimates. Distance
+                and temperature come from the AgriFresh dataset, and travel time is estimated from the
+                distance at a fixed average speed.
               </p>
             </div>
           </section>

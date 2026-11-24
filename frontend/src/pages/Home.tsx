@@ -5,7 +5,7 @@ import carabaoMascotPoster from "../assets/carabao-mascot-poster.png";
 
 const steps = [
   { title: "Select delivery locations", text: "Choose a farm and the markets to visit." },
-  { title: "Compare possible routes", text: "Use road estimates and CSV temperatures." },
+  { title: "Compare possible routes", text: "Use dataset distances and temperatures." },
   { title: "Review estimated freshness", text: "See estimated quality at each stop." },
 ];
 

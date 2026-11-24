@@ -15,6 +15,8 @@ public class DataLoader {
     private final List<String> ids = new ArrayList<>();
     private final Map<String, Integer> indexOf = new HashMap<>();
     private final Map<String, String> names = new HashMap<>();
+    private final Map<String, String> types = new HashMap<>();
+    private final Map<String, double[]> coordinates = new HashMap<>();   // {latitude, longitude}
     private final double[][] km;
     private final double[][] temp;
 
@@ -23,6 +25,8 @@ public class DataLoader {
             indexOf.put(row[0], ids.size());
             ids.add(row[0]);
             names.put(row[0], row[1]);
+            types.put(row[0], row[2]);
+            coordinates.put(row[0], new double[] {Double.parseDouble(row[3]), Double.parseDouble(row[4])});
         }
 
         int n = ids.size();
@@ -68,6 +72,10 @@ public class DataLoader {
     public int index(String id)      { return indexOf.get(id); }
     public String id(int index)      { return ids.get(index); }
     public String name(String id)    { return names.get(id); }
+    public String type(String id)    { return types.get(id); }
+    public double latitude(String id)  { return coordinates.get(id)[0]; }
+    public double longitude(String id) { return coordinates.get(id)[1]; }
+    public List<String> ids()        { return List.copyOf(ids); }
     public double km(int a, int b)   { return km[a][b]; }
     public double hours(int a, int b){ return km[a][b] / SPEED_KMH; }
     public double temp(int a, int b) { return temp[a][b]; }
