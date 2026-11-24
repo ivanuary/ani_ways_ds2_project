@@ -1,4 +1,4 @@
-// "Team Aniways" section at the bottom of the landing page.
+// "About Us" section at the bottom of the landing page.
 //
 // Photos live in src/assets/team/. To change one, swap the file or the import below.
 // A member without a `photo` shows their initials instead.
@@ -20,7 +20,7 @@ const team: Member[] = [
   { name: "Melfred U. Bernabe", role: "Frontend & Researcher", photo: bernabe },
   { name: "Leon Angelo Kharl A. Cañelas", role: "Documentation & Researcher", photo: canelas },
   { name: "Catherine Manuel", role: "Backend & Researcher", photo: manuel },
-  { name: "Gabriel Ivan T. Morauda", role: "Backend", photo: morauda },
+  { name: "Gabriel Ivan T. Morauda", role: "Backend & Researcher", photo: morauda },
 ];
 
 // "Melfred U. Bernabe" -> "MB" (first and last name)
@@ -34,7 +34,7 @@ export default function AboutUs() {
     <section className="section">
       <div className="container">
         <div className="section-heading team-heading">
-          <h2>Team Aniways</h2>
+          <h2>About Us</h2>
         </div>
 
         <div className="team">

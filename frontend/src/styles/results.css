@@ -3,7 +3,7 @@
 .notice {
   margin-bottom: 20px;
   padding: 22px;
-  background: var(--yellow);
+  background: var(--red-light);
   display: flex;
   gap: 17px;
 }
@@ -12,7 +12,7 @@
 }
 .notice p {
   margin-top: 7px;
-  color: var(--yellow-text);
+  color: var(--red);
   font-size: 13px;
 }
 .notice .status {
@@ -22,8 +22,8 @@
   width: 34px;
   height: 34px;
   flex-shrink: 0;
-  background: #f9c43b;
-  color: var(--yellow-text);
+  background: #f4c6c1;
+  color: var(--red);
   display: grid;
   place-items: center;
   font-weight: 700;
@@ -33,8 +33,9 @@
   padding: 30px;
   background: var(--green-pale);
 }
+/* Grey when no route meets the minimum freshness (the green farm label stays) */
 .recommendation.failing {
-  background: #fffaf0;
+  background: #ececea;
 }
 .recommendation-top {
   display: flex;

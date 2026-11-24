@@ -142,9 +142,12 @@
   color: var(--green-dark);
   font-size: 13px;
 }
+/* Rejected is plain red text, with no colored container */
 .status.rejected {
-  background: var(--red-light);
+  padding: 0;
+  background: none;
   color: var(--red);
+  font-size: 13px;
 }
 .status.unavailable {
   background: var(--yellow);
@@ -153,8 +156,7 @@
 
 .error-message {
   margin-top: 12px;
-  padding: 11px 13px;
-  background: var(--red-light);
+  padding: 0;
   color: var(--red);
   font-size: 13px;
 }

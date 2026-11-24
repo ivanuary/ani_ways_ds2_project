@@ -24,9 +24,9 @@
 }
 
 .stepper {
+  margin-top: 28px;
   margin-bottom: 24px;
-  padding: 20px 24px;
-  background: var(--white);
+  padding: 0;
   display: flex;
 }
 .stepper div {
@@ -60,8 +60,14 @@
 .form-card h2 {
   font-size: 21px;
 }
-.form-card h3 {
-  font-size: 17px;
+/* "Select Starting Farm" and "Select 2–6 Market Destinations" use the same style as the
+   field labels on the Settings step ("Starting freshness") */
+.form-card h3,
+.form-card label[for="farm"] {
+  font-size: 13px;
+  font-weight: 650;
+  letter-spacing: 0;
+  color: var(--ink);
 }
 .form-card .field + .card-heading {
   margin-top: 30px;

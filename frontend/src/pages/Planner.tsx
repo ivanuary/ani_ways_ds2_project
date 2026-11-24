@@ -51,7 +51,6 @@ export default function Planner(props: PlannerProps) {
     <div className="page planner">
       <div className="container narrow">
         <h1>{stepTitles[step - 1]}</h1>
-        <p className="page-subtitle">Step {step} of 3</p>
 
         <div className="stepper">
           {["Locations", "Settings", "Review"].map((label, index) => (

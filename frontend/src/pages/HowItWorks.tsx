@@ -59,7 +59,7 @@ export default function HowItWorks() {
               <p>
                 For <em>n</em> markets, there are <strong>n!</strong> complete stop orders.
               </p>
-              <div className="example">
+              <div className="example boxed">
                 <strong>4! = 4 × 3 × 2 × 1 = 24 routes</strong>
               </div>
             </div>

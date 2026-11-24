@@ -26,11 +26,15 @@
 
 .example {
   margin-top: 22px;
-  padding: 18px;
-  background: var(--green-pale);
+  padding: 0;
   display: flex;
   flex-direction: column;
   gap: 9px;
+}
+/* The "4! = ..." example keeps its green container */
+.example.boxed {
+  padding: 18px;
+  background: var(--green-pale);
 }
 .example span {
   color: var(--muted);
@@ -58,8 +62,7 @@
   display: grid;
   grid-template-columns: 50px 1fr;
   gap: 14px 15px;
-  padding: 18px;
-  background: var(--green-pale);
+  padding: 0;
 }
 .definitions dt {
   color: var(--green-dark);

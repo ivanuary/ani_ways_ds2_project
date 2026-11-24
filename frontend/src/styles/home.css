@@ -66,6 +66,8 @@
 .container.problem > .text-link {
   margin: 20px 0 0;
   font-size: 16px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 .math-card {
   display: flex;
@@ -98,7 +100,7 @@
   white-space: nowrap;
 }
 
-/* Team Aniways: centered heading, one card per team member */
+/* About Us: centered heading, one card per team member */
 .team-heading {
   margin-left: auto;
   margin-right: auto;
