@@ -86,7 +86,7 @@ export default function App() {
     <div className="app">
       <header className="header">
         <div className="container header-inner">
-          <button className="brand" onClick={() => goTo("home")} aria-label="AgriFresh home">
+          <button className="brand" onClick={() => goTo("home")} aria-label="Ani-Ways home">
             <Wordmark />
           </button>
           <button

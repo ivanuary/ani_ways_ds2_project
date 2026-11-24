@@ -101,7 +101,7 @@ export default function Results({
         <div className="page-header">
           <div>
             <h1>Delivery Results</h1>
-            <p className="page-subtitle">Distance, travel time and temperature from the AgriFresh dataset</p>
+            <p className="page-subtitle">Distance, travel time and temperature from the Ani-Ways dataset</p>
           </div>
           <div className="button-row no-print">
             <button className="edit-link" onClick={onEdit}>

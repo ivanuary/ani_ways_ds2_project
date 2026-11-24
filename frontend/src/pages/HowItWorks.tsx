@@ -32,9 +32,9 @@ export default function HowItWorks() {
     <div>
       <section className="section tinted">
         <div className="container narrow">
-          <h1>How AgriFresh works</h1>
+          <h1>How Ani-Ways works</h1>
           <p className="intro">
-            Select farms and markets from the AgriFresh dataset. AgriFresh then checks market orders
+            Select farms and markets from the Ani-Ways dataset. Ani-Ways then checks market orders
             and calculates quality one stop at a time.
           </p>
         </div>
@@ -47,7 +47,7 @@ export default function HowItWorks() {
               <h2>1. The delivery problem</h2>
               <p>
                 Different stop orders create different travel times and quality estimates. Distance
-                and temperature come from the AgriFresh dataset, and travel time is estimated from the
+                and temperature come from the Ani-Ways dataset, and travel time is estimated from the
                 distance at a fixed average speed.
               </p>
             </div>

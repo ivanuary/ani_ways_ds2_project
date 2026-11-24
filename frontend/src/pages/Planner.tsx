@@ -197,7 +197,7 @@ export default function Planner(props: PlannerProps) {
               <div className="card-heading">
                 <div>
                   <h2>Review</h2>
-                  <p>Distance, travel time and temperature come from the AgriFresh dataset.</p>
+                  <p>Distance, travel time and temperature come from the Ani-Ways dataset.</p>
                 </div>
                 {missingConnections.length > 0 && <span className="badge error">Connections missing</span>}
               </div>

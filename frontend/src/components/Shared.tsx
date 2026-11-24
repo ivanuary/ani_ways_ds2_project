@@ -2,12 +2,12 @@
 
 export type Page = "home" | "planner" | "results" | "comparison" | "how";
 
-// "AgriFresh" in two colors
+// "Ani-Ways" in two colors
 export function Wordmark({ className = "" }: { className?: string }) {
   return (
-    <span className={`wordmark ${className}`} aria-label="AgriFresh">
-      <span className="agri">Agri</span>
-      <span className="fresh">Fresh</span>
+    <span className={`wordmark ${className}`} aria-label="Ani-Ways">
+      <span className="ani">Ani-</span>
+      <span className="ways">Ways</span>
     </span>
   );
 }

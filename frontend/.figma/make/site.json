@@ -1,4 +1,5 @@
 {
+  "title": "Ani-Ways",
   "description": "Helps agricultural cooperatives optimize produce delivery routes by comparing all possible market stop orders and estimating freshness at each destination using permutation and recursive quality calculations.",
   "robots": {
     "index": false

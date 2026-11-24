@@ -45,9 +45,9 @@
 .route-line {
   margin: 28px 0;
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  overflow-x: auto;
-  padding-bottom: 4px;
+  gap: 10px 0;
 }
 .route-step {
   display: flex;
