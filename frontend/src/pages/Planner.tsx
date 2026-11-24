@@ -93,10 +93,9 @@ export default function Planner(props: PlannerProps) {
 
               <div className="card-heading">
                 <div>
-                  <h3>Select Market Destinations</h3>
-                  <p>
-                    Select {MIN_MARKETS}–{MAX_MARKETS} markets.
-                  </p>
+                  <h3>
+                    Select {MIN_MARKETS}–{MAX_MARKETS} Market Destinations
+                  </h3>
                 </div>
                 <span className="badge ready">{marketCount} selected</span>
               </div>
@@ -126,10 +125,8 @@ export default function Planner(props: PlannerProps) {
               </div>
 
               <div className="callout">
-                <span className="symbol">n!</span>
                 <strong>
-                  {marketCount} markets = {marketCount}! = {factorial(marketCount)} possible stop
-                  orders
+                  {factorial(marketCount)} possible stop orders
                 </strong>
               </div>
 

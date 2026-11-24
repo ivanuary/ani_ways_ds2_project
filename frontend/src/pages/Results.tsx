@@ -59,7 +59,7 @@ export default function Results({
               <h1>Delivery Results</h1>
               <p className="page-subtitle">No complete route can be evaluated.</p>
             </div>
-            <button className="button secondary small no-print" onClick={onEdit}>
+            <button className="edit-link no-print" onClick={onEdit}>
               Edit Inputs
             </button>
           </div>
@@ -104,7 +104,7 @@ export default function Results({
             <p className="page-subtitle">Distance, travel time and temperature from the AgriFresh dataset</p>
           </div>
           <div className="button-row no-print">
-            <button className="button secondary small" onClick={onEdit}>
+            <button className="edit-link" onClick={onEdit}>
               Edit Inputs
             </button>
           </div>
@@ -128,9 +128,11 @@ export default function Results({
         <section className={hasPassing ? "recommendation" : "recommendation failing"}>
           <div className="recommendation-top">
             <h2>{hasPassing ? "Recommended route" : "Best-scoring route"}</h2>
-            <span className={hasPassing ? "status passing" : "status rejected"}>
-              {hasPassing ? "Passing" : "Rejected"}
-            </span>
+            {hasPassing ? (
+              <span className="status passing">Passed</span>
+            ) : (
+              <span className="status rejected">Rejected</span>
+            )}
           </div>
 
           <div className="route-line">
@@ -157,7 +159,6 @@ export default function Results({
               <div>
                 <h2>{hasPassing ? "Recommended route map" : "Best available route map"}</h2>
               </div>
-              <span className="badge neutral">Road map</span>
             </div>
             <Suspense fallback={<div className="map-loading">Loading road map…</div>}>
               <RouteMap farm={farm} stops={best.stops} />

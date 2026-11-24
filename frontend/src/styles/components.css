@@ -78,6 +78,16 @@
   color: var(--green-dark);
   font-weight: 650;
 }
+/* "Edit Inputs": plain underlined text, no container */
+.edit-link {
+  padding: 0;
+  background: none;
+  color: var(--green-dark);
+  font-size: 15px;
+  font-weight: 650;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
 .card .text-link,
 .table-wrap .text-link {
   margin: 0;
@@ -102,8 +112,10 @@
   white-space: nowrap;
 }
 .badge.ready {
-  background: var(--green-light);
+  padding: 0;
+  background: none;
   color: var(--green-dark);
+  font-size: 14px;
 }
 .badge.error {
   background: var(--red-light);
@@ -123,9 +135,12 @@
   font-weight: 700;
   white-space: nowrap;
 }
+/* Passing is plain green text, with no colored container */
 .status.passing {
-  background: var(--green-light);
+  padding: 0;
+  background: none;
   color: var(--green-dark);
+  font-size: 13px;
 }
 .status.rejected {
   background: var(--red-light);
@@ -189,8 +204,8 @@ select {
   justify-content: space-between;
 }
 .fixed-value span {
-  padding: 3px 7px;
-  background: var(--green-light);
+  padding: 0;
+  background: none;
   color: var(--muted);
   font-size: 11px;
 }

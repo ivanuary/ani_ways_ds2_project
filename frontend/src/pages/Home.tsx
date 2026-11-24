@@ -55,7 +55,7 @@ export default function Home({ onStart, onHow }: { onStart: () => void; onHow: (
 
       <section className="section">
         <div className="container problem">
-          <h2>Stop order affects freshness.</h2>
+          <h2>The Problem</h2>
           <p>
             The same markets can create different travel times when visited in a different order.
             Longer journeys may reduce quality at later stops.
