@@ -45,7 +45,7 @@ public class RouteController {
         if (stops.stream().anyMatch(s -> !data.exists(s) || !s.startsWith("M"))) { // Converts stops into a steam then checks if each stop exists and starts with "M" (indicating it is a market). If any stop fails this check, throw an exception.
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Stops must be markets (M0 to M5)");
         }
-        if (stops.size() < MIN_STOPS || stops.size() > MAX_STOPS) { // Checks if the number of stops is less than the minimum or greater than the maximum allowed. If so, throw an exception.
+        if (stops.size() < MIN_STOPS || stops.size() > MAX_STOPS_ALL_ROUTES) { // Checks if the number of stops is less than the minimum or greater than the maximum allowed. If so, throw an exception.
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST,
                     "Choose " + MIN_STOPS + " to " + MAX_STOPS + " markets");
         }
