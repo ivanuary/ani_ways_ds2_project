@@ -35,6 +35,7 @@ public class DataLoader {
         km = new double[n][n];
         temp = new double[n][n];
 
+        // Load path distances and temperatures into bidirectional matrices from CSV.
         List<String[]> paths = readCsv("data/paths.csv");
         for (String[] row : paths) {
             int a = indexOf.get(row[0]);
@@ -42,6 +43,7 @@ public class DataLoader {
             double distance = Double.parseDouble(row[2]);
             double degrees = Double.parseDouble(row[3]); // Get the distance and temperature from the row
 
+            // a = Fi, b = Mi
             km[a][b] = distance;
             km[b][a] = distance; // Distance is symmetric, so we store it in both directions
             temp[a][b] = degrees;

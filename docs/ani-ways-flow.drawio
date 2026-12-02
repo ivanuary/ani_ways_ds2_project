@@ -1,0 +1,558 @@
+<mxfile>
+  <diagram id="aniways-flow" name="Ani-Ways Flow">
+    <mxGraphModel dx="3531" dy="5346" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="0" pageScale="1" pageWidth="2400" pageHeight="4000" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="7YRz11rhLB6J4WKIUHpP-1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="" vertex="1">
+          <mxGeometry height="4190" width="2500" x="-340" y="-150" as="geometry" />
+        </mxCell>
+        <mxCell id="n3" parent="1" style="text;html=1;fontSize=24;fontStyle=1;fontColor=#3d5420;align=left;verticalAlign=middle;" value="Ani-Ways · System Flow Diagram  &lt;font style='font-size:13px;font-weight:normal;color:#666666'&gt;(user flow · frontend · backend · data)&lt;/font&gt;" vertex="1">
+          <mxGeometry height="50" width="2280" x="-230" y="-90" as="geometry" />
+        </mxCell>
+        <mxCell id="n4" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f4f8fd;strokeColor=none;" value="" vertex="1">
+          <mxGeometry height="3890" width="330" y="60" as="geometry" />
+        </mxCell>
+        <mxCell id="n5" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#6c8ebf;strokeColor=#6c8ebf;fontColor=#ffffff;fontStyle=1;fontSize=14;" value="USER" vertex="1">
+          <mxGeometry height="44" width="330" y="60" as="geometry" />
+        </mxCell>
+        <mxCell id="n6" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f3f9f1;strokeColor=none;" value="" vertex="1">
+          <mxGeometry height="3890" width="720" x="350" y="60" as="geometry" />
+        </mxCell>
+        <mxCell id="n7" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#82b366;strokeColor=#82b366;fontColor=#ffffff;fontStyle=1;fontSize=14;" value="FRONTEND · React + Vite (localhost:8443)" vertex="1">
+          <mxGeometry height="44" width="720" x="350" y="60" as="geometry" />
+        </mxCell>
+        <mxCell id="n8" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fff8f0;strokeColor=none;" value="" vertex="1">
+          <mxGeometry height="3890" width="580" x="1090" y="60" as="geometry" />
+        </mxCell>
+        <mxCell id="n9" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#d79b00;strokeColor=#d79b00;fontColor=#ffffff;fontStyle=1;fontSize=14;" value="BACKEND · Spring Boot (localhost:8080)" vertex="1">
+          <mxGeometry height="44" width="580" x="1090" y="60" as="geometry" />
+        </mxCell>
+        <mxCell id="n10" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f8f4fa;strokeColor=none;" value="" vertex="1">
+          <mxGeometry height="3890" width="360" x="1690" y="60" as="geometry" />
+        </mxCell>
+        <mxCell id="n11" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#9673a6;strokeColor=#9673a6;fontColor=#ffffff;fontStyle=1;fontSize=14;" value="DATA &amp; EXTERNAL SERVICES" vertex="1">
+          <mxGeometry height="44" width="360" x="1690" y="60" as="geometry" />
+        </mxCell>
+        <mxCell id="n12" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#666666;strokeColor=none;fontColor=#ffffff;fontStyle=1;fontSize=14;arcSize=6;" value="1. Server startup" vertex="1">
+          <mxGeometry height="200" width="210" x="-230" y="110" as="geometry" />
+        </mxCell>
+        <mxCell id="n13" parent="1" style="line;strokeWidth=1;dashed=1;strokeColor=#b5b5b5;html=1;" value="" vertex="1">
+          <mxGeometry height="1" width="2050" y="315" as="geometry" />
+        </mxCell>
+        <mxCell id="n14" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#666666;strokeColor=none;fontColor=#ffffff;fontStyle=1;fontSize=14;arcSize=6;" value="2. App opens &amp;amp; loads the dataset" vertex="1">
+          <mxGeometry height="430" width="210" x="-230" y="330" as="geometry" />
+        </mxCell>
+        <mxCell id="n15" parent="1" style="line;strokeWidth=1;dashed=1;strokeColor=#b5b5b5;html=1;" value="" vertex="1">
+          <mxGeometry height="1" width="2050" y="765" as="geometry" />
+        </mxCell>
+        <mxCell id="n16" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#666666;strokeColor=none;fontColor=#ffffff;fontStyle=1;fontSize=14;arcSize=6;" value="3. Home &amp;amp; navigation" vertex="1">
+          <mxGeometry height="270" width="210" x="-230" y="780" as="geometry" />
+        </mxCell>
+        <mxCell id="n17" parent="1" style="line;strokeWidth=1;dashed=1;strokeColor=#b5b5b5;html=1;" value="" vertex="1">
+          <mxGeometry height="1" width="2050" y="1055" as="geometry" />
+        </mxCell>
+        <mxCell id="n18" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#666666;strokeColor=none;fontColor=#ffffff;fontStyle=1;fontSize=14;arcSize=6;" value="4. Planner (3 steps)" vertex="1">
+          <mxGeometry height="700" width="210" x="-230" y="1070" as="geometry" />
+        </mxCell>
+        <mxCell id="n19" parent="1" style="line;strokeWidth=1;dashed=1;strokeColor=#b5b5b5;html=1;" value="" vertex="1">
+          <mxGeometry height="1" width="2050" y="1775" as="geometry" />
+        </mxCell>
+        <mxCell id="n20" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#666666;strokeColor=none;fontColor=#ffffff;fontStyle=1;fontSize=14;arcSize=6;" value="5. Route calculation (backend)" vertex="1">
+          <mxGeometry height="530" width="210" x="-230" y="1790" as="geometry" />
+        </mxCell>
+        <mxCell id="n21" parent="1" style="line;strokeWidth=1;dashed=1;strokeColor=#b5b5b5;html=1;" value="" vertex="1">
+          <mxGeometry height="1" width="2050" y="2325" as="geometry" />
+        </mxCell>
+        <mxCell id="n22" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#666666;strokeColor=none;fontColor=#ffffff;fontStyle=1;fontSize=14;arcSize=6;" value="6. Results page" vertex="1">
+          <mxGeometry height="1100" width="210" x="-230" y="2340" as="geometry" />
+        </mxCell>
+        <mxCell id="n23" parent="1" style="line;strokeWidth=1;dashed=1;strokeColor=#b5b5b5;html=1;" value="" vertex="1">
+          <mxGeometry height="1" width="2050" y="3445" as="geometry" />
+        </mxCell>
+        <mxCell id="n24" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#666666;strokeColor=none;fontColor=#ffffff;fontStyle=1;fontSize=14;arcSize=6;" value="7. After the results" vertex="1">
+          <mxGeometry height="450" width="210" x="-230" y="3460" as="geometry" />
+        </mxCell>
+        <mxCell id="n25" parent="1" style="line;strokeWidth=1;dashed=1;strokeColor=#b5b5b5;html=1;" value="" vertex="1">
+          <mxGeometry height="1" width="2050" y="3915" as="geometry" />
+        </mxCell>
+        <mxCell id="n26" parent="1" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;size=10;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=12;" value="&lt;b&gt;locations.csv&lt;/b&gt;&lt;br&gt;4 farms (F0–F3)&lt;br&gt;6 markets (M0–M5)&lt;br&gt;id · name · type · lat · long" vertex="1">
+          <mxGeometry height="100" width="260" x="1740" y="110" as="geometry" />
+        </mxCell>
+        <mxCell id="n27" parent="1" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;size=10;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=12;" value="&lt;b&gt;paths.csv&lt;/b&gt;&lt;br&gt;39 connections&lt;br&gt;from · to · km · temp °C" vertex="1">
+          <mxGeometry height="80" width="260" x="1740" y="225" as="geometry" />
+        </mxCell>
+        <mxCell id="n28" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=12;arcSize=12;" value="&lt;b&gt;Spring Boot starts&lt;/b&gt;&lt;br&gt;./mvnw spring-boot:run&lt;br&gt;Ds2ProjectApplication.java · main()&lt;br&gt;DataLoader.java reads both CSVs into memory once" vertex="1">
+          <mxGeometry height="100" width="300" x="1220" y="160" as="geometry" />
+        </mxCell>
+        <mxCell id="n29" edge="1" parent="1" source="n26" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeColor=#9673a6;fontSize=11;labelBackgroundColor=#ffffff;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.3;entryDx=0;entryDy=0;jumpStyle=arc;jumpSize=8;" target="n28" value="read at startup">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1640" y="160" />
+              <mxPoint x="1640" y="180" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="n30" edge="1" parent="1" source="n27" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeColor=#9673a6;fontSize=11;labelBackgroundColor=#ffffff;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.7;entryDx=0;entryDy=0;jumpStyle=arc;jumpSize=8;" target="n28" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1640" y="265" />
+              <mxPoint x="1640" y="220" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="n31" parent="1" style="shape=note;whiteSpace=wrap;html=1;size=14;fillColor=#fffbe6;strokeColor=#c9b458;fontSize=11;align=left;spacingLeft=8;" value="CSV files live in&lt;br&gt;src/main/resources/data/" vertex="1">
+          <mxGeometry height="46" width="280" x="1230" y="270" as="geometry" />
+        </mxCell>
+        <mxCell id="n32" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#526F2B;strokeColor=#3d5420;fontColor=#ffffff;fontSize=13;fontStyle=1;" value="User opens Ani-Ways&lt;br&gt;in the browser" vertex="1">
+          <mxGeometry height="80" width="220" x="55" y="350" as="geometry" />
+        </mxCell>
+        <mxCell id="n33" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=12;arcSize=12;" value="&lt;b&gt;main.tsx&lt;/b&gt; mounts &lt;b&gt;App.tsx&lt;/b&gt;&lt;br&gt;state: page = &quot;home&quot;, plan = emptyPlan() (planner.ts)" vertex="1">
+          <mxGeometry height="70" width="330" x="395" y="355" as="geometry" />
+        </mxCell>
+        <mxCell id="n34" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=12;arcSize=12;" value="&lt;b&gt;App.tsx · useEffect → dataset.ts · loadAgriFreshDataset()&lt;/b&gt;&lt;br&gt;fetch(&quot;/api/dataset&quot;)&lt;br&gt;Vite proxy (vite.config.ts): /api → localhost:8080" vertex="1">
+          <mxGeometry height="80" width="330" x="395" y="460" as="geometry" />
+        </mxCell>
+        <mxCell id="n35" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=12;arcSize=12;" value="&lt;b&gt;GET /api/dataset&lt;/b&gt;&lt;br&gt;RouteController.java · dataset()&lt;br&gt;locations: id, name, type, lat, long&lt;br&gt;paths: from, to, km, temp (both directions)" vertex="1">
+          <mxGeometry height="100" width="330" x="1210" y="450" as="geometry" />
+        </mxCell>
+        <mxCell id="n36" parent="1" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=12;fontStyle=1;" value="Dataset&lt;br&gt;loaded?" vertex="1">
+          <mxGeometry height="100" width="160" x="480" y="570" as="geometry" />
+        </mxCell>
+        <mxCell id="n37" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=12;arcSize=12;" value="&lt;b&gt;datasetError&lt;/b&gt; saved (App.tsx)&lt;br&gt;Planner.tsx shows “The backend could not be reached. Is the Spring Boot server running?”" vertex="1">
+          <mxGeometry height="80" width="290" x="760" y="580" as="geometry" />
+        </mxCell>
+        <mxCell id="n38" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=12;arcSize=12;" value="&lt;b&gt;App.tsx · setDataset()&lt;/b&gt; saves:&lt;br&gt;farms[] · markets[] · connections Map (&quot;from:to&quot; → km, temp)" vertex="1">
+          <mxGeometry height="60" width="330" x="395" y="695" as="geometry" />
+        </mxCell>
+        <mxCell id="n39" edge="1" parent="1" source="n32" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeColor=#555555;fontSize=11;labelBackgroundColor=#ffffff;jumpStyle=arc;jumpSize=8;" target="n33" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="n40" edge="1" parent="1" source="n33" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeColor=#555555;fontSize=11;labelBackgroundColor=#ffffff;jumpStyle=arc;jumpSize=8;" target="n34" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="n41" edge="1" parent="1" source="n34" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeColor=#555555;fontSize=11;labelBackgroundColor=#ffffff;jumpStyle=arc;jumpSize=8;" target="n35" value="HTTP request">
+          <mxGeometry relative="1" x="-0.0263" y="-20" as="geometry">
+            <mxPoint x="20" y="-20" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="n42" edge="1" parent="1" source="n35" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeColor=#555555;fontSize=11;labelBackgroundColor=#ffffff;exitX=0;exitY=0.9;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;jumpStyle=arc;jumpSize=8;" target="n36" value="JSON response">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="560" y="550" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="n43" edge="1" parent="1" source="n36" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeColor=#b85450;fontSize=11;labelBackgroundColor=#ffffff;jumpStyle=arc;jumpSize=8;" target="n37" value="No (server down / error)">
+          <mxGeometry relative="1" y="20" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="n44" edge="1" parent="1" source="n36" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeColor=#555555;fontSize=11;labelBackgroundColor=#ffffff;jumpStyle=arc;jumpSize=8;" target="n38" value="Yes">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="n45" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=12;arcSize=12;" value="&lt;b&gt;Home.tsx&lt;/b&gt;&lt;br&gt;Hero · Plan in three steps · The Problem · How routes are compared" vertex="1">
+          <mxGeometry height="80" width="330" x="395" y="800" as="geometry" />
+        </mxCell>
+        <mxCell id="n46" parent="1" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=12;fontStyle=1;" value="What does the&lt;br&gt;user click?" vertex="1">
+          <mxGeometry height="110" width="200" x="65" y="785" as="geometry" />
+        </mxCell>
+        <mxCell id="n47" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=12;arcSize=12;" value="&lt;b&gt;HowItWorks.tsx&lt;/b&gt;&lt;br&gt;Delivery problem · Permutations · Recursive quality · Filtering &amp;amp; ranking · Assumptions" vertex="1">
+          <mxGeometry height="90" width="290" x="760" y="795" as="geometry" />
+        </mxCell>
+        <mxCell id="n48" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=12;arcSize=12;" value="&lt;b&gt;App.tsx · startPlan()&lt;/b&gt;&lt;br&gt;asks confirm() if old inputs exist&lt;br&gt;setPlan(emptyPlan() from planner.ts) → goTo(&quot;planner&quot;)" vertex="1">
+          <mxGeometry height="90" width="330" x="395" y="935" as="geometry" />
+        </mxCell>
+        <mxCell id="n49" edge="1" parent="1" source="n38" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeColor=#555555;fontSize=11;labelBackgroundColor=#ffffff;jumpStyle=arc;jumpSize=8;" target="n45" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="n50" edge="1" parent="1" source="n45" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeColor=#555555;fontSize=11;labelBackgroundColor=#ffffff;jumpStyle=arc;jumpSize=8;" target="n46" value="page shown">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="n51" edge="1" parent="1" source="n46" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeColor=#555555;fontSize=11;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;jumpStyle=arc;jumpSize=8;" target="n48" value="“Plan Delivery”">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="165" y="980" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="n52" edge="1" parent="1" source="n46" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeColor=#555555;fontSize=11;labelBackgroundColor=#ffffff;exitX=0.75;exitY=0.75;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;jumpStyle=arc;jumpSize=8;" target="n47" value="“How It Works”">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="215" y="907" />
+              <mxPoint x="905" y="907" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="n53" parent="1" style="shape=note;whiteSpace=wrap;html=1;size=14;fillColor=#fffbe6;strokeColor=#c9b458;fontSize=11;align=left;spacingLeft=8;" value="Header nav (Home · Plan Delivery · How It Works) is on every page and calls &lt;b&gt;goTo(page)&lt;/b&gt; in App.tsx — no router." vertex="1">
+          <mxGeometry height="70" width="290" x="760" y="680" as="geometry" />
+        </mxCell>
+        <mxCell id="n54" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=12;arcSize=12;" value="&lt;b&gt;Planner.tsx · Step 1&lt;/b&gt;&lt;br&gt;“Select delivery locations”" vertex="1">
+          <mxGeometry height="60" width="330" x="395" y="1090" as="geometry" />
+        </mxCell>
+        <mxCell id="n55" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;arcSize=18;" value="Pick 1 farm (dropdown)&lt;br&gt;Tick 2–6 markets&lt;br&gt;(others lock at 6)" vertex="1">
+          <mxGeometry height="80" width="260" x="35" y="1080" as="geometry" />
+        </mxCell>
+        <mxCell id="n56" parent="1" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=12;fontStyle=1;" value="Farm +&lt;br&gt;≥ 2 markets?" vertex="1">
+          <mxGeometry height="110" width="170" x="475" y="1190" as="geometry" />
+        </mxCell>
+        <mxCell id="n57" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=12;arcSize=12;" value="&lt;b&gt;Planner.tsx · Step 2&lt;/b&gt;&lt;br&gt;“Freshness settings”" vertex="1">
+          <mxGeometry height="60" width="330" x="395" y="1335" as="geometry" />
+        </mxCell>
+        <mxCell id="n58" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;arcSize=18;" value="Enter minimum acceptable freshness % (default 75)" vertex="1">
+          <mxGeometry height="70" width="260" x="35" y="1330" as="geometry" />
+        </mxCell>
+        <mxCell id="n59" parent="1" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=12;fontStyle=1;" value="Threshold&lt;br&gt;0–100?" vertex="1">
+          <mxGeometry height="110" width="170" x="475" y="1425" as="geometry" />
+        </mxCell>
+        <mxCell id="n60" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=12;arcSize=12;" value="“Use a minimum freshness from 0–100.”&lt;br&gt;Continue disabled" vertex="1">
+          <mxGeometry height="70" width="290" x="760" y="1445" as="geometry" />
+        </mxCell>
+        <mxCell id="n61" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=12;arcSize=12;" value="&lt;b&gt;Planner.tsx · Step 3&lt;/b&gt;&lt;br&gt;“Review and optimize”: farm, markets, threshold" vertex="1">
+          <mxGeometry height="70" width="330" x="395" y="1570" as="geometry" />
+        </mxCell>
+        <mxCell id="n62" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;arcSize=18;" value="Click&lt;br&gt;“Find Best Route”" vertex="1">
+          <mxGeometry height="70" width="220" x="55" y="1570" as="geometry" />
+        </mxCell>
+        <mxCell id="n63" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=12;arcSize=12;" value="&lt;b&gt;App.tsx · runPlan()&lt;/b&gt;&lt;br&gt;processing = true → button shows “Calculating routes…”&lt;br&gt;calls api.ts · fetchRoutes(plan, dataset)" vertex="1">
+          <mxGeometry height="80" width="330" x="395" y="1680" as="geometry" />
+        </mxCell>
+        <mxCell id="n64" edge="1" parent="1" source="n48" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeColor=#555555;fontSize=11;labelBackgroundColor=#ffffff;jumpStyle=arc;jumpSize=8;" target="n54" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="n65" edge="1" parent="1" source="n54" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeColor=#555555;fontSize=11;labelBackgroundColor=#ffffff;jumpStyle=arc;jumpSize=8;" target="n55" value="user fills in">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="n66" edge="1" parent="1" source="n55" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeColor=#555555;fontSize=11;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;jumpStyle=arc;jumpSize=8;" target="n56" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="165" y="1245" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="n67" edge="1" parent="1" source="n56" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeColor=#b85450;fontSize=11;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.75;entryDx=0;entryDy=0;jumpStyle=arc;jumpSize=8;" target="n55" value="No → “Continue” stays disabled">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="740" y="1245" />
+              <mxPoint x="740" y="1160" />
+              <mxPoint x="300" y="1160" />
+              <mxPoint x="300" y="1145" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="n68" edge="1" parent="1" source="n56" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeColor=#555555;fontSize=11;labelBackgroundColor=#ffffff;jumpStyle=arc;jumpSize=8;" target="n57" value="Yes → Continue">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="n69" edge="1" parent="1" source="n57" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeColor=#555555;fontSize=11;labelBackgroundColor=#ffffff;jumpStyle=arc;jumpSize=8;" target="n58" value="user fills in">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="n70" edge="1" parent="1" source="n58" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeColor=#555555;fontSize=11;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;jumpStyle=arc;jumpSize=8;" target="n59" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="165" y="1480" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="n71" edge="1" parent="1" source="n59" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeColor=#b85450;fontSize=11;labelBackgroundColor=#ffffff;jumpStyle=arc;jumpSize=8;" target="n60" value="No">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="n72" edge="1" parent="1" source="n60" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeColor=#b85450;fontSize=11;labelBackgroundColor=#ffffff;dashed=1;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=1;entryY=0.25;entryDx=0;entryDy=0;jumpStyle=arc;jumpSize=8;" target="n58" value="fix value">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="905" y="1310" />
+              <mxPoint x="310" y="1310" />
+              <mxPoint x="310" y="1347" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="n73" edge="1" parent="1" source="n59" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeColor=#555555;fontSize=11;labelBackgroundColor=#ffffff;jumpStyle=arc;jumpSize=8;" target="n61" value="Yes → Continue">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="n74" edge="1" parent="1" source="n61" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeColor=#555555;fontSize=11;labelBackgroundColor=#ffffff;jumpStyle=arc;jumpSize=8;" target="n62" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="n75" edge="1" parent="1" source="n62" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeColor=#555555;fontSize=11;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;jumpStyle=arc;jumpSize=8;" target="n63" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="165" y="1720" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="n76" parent="1" style="shape=note;whiteSpace=wrap;html=1;size=14;fillColor=#fffbe6;strokeColor=#c9b458;fontSize=11;align=left;spacingLeft=8;" value="“Back” buttons return to the previous step; Step 1 “Back to Home” → Home." vertex="1">
+          <mxGeometry height="60" width="290" x="760" y="1590" as="geometry" />
+        </mxCell>
+        <mxCell id="n77" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=12;arcSize=12;" value="&lt;b&gt;api.ts · fetchRoutes()&lt;/b&gt;&lt;br&gt;GET /api/routes?start=F0&lt;br&gt;&amp;amp;stops=M1&amp;amp;stops=M2&amp;amp;stops=M3&amp;amp;threshold=75" vertex="1">
+          <mxGeometry height="80" width="330" x="395" y="1810" as="geometry" />
+        </mxCell>
+        <mxCell id="n78" parent="1" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=12;fontStyle=1;" value="Input&lt;br&gt;valid?" vertex="1">
+          <mxGeometry height="110" width="170" x="1175" y="1795" as="geometry" />
+        </mxCell>
+        <mxCell id="n79" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=12;arcSize=12;" value="&lt;b&gt;HTTP 400&lt;/b&gt; + message&lt;br&gt;e.g. “Choose 2 to 6 markets”" vertex="1">
+          <mxGeometry height="80" width="230" x="1415" y="1810" as="geometry" />
+        </mxCell>
+        <mxCell id="n80" parent="1" style="shape=note;whiteSpace=wrap;html=1;size=14;fillColor=#fffbe6;strokeColor=#c9b458;fontSize=11;align=left;spacingLeft=8;" value="&lt;b&gt;RouteController.java · routes() checks&lt;/b&gt;&lt;br&gt;• start is a farm (F0–F3)&lt;br&gt;• stops are markets (M0–M5)&lt;br&gt;• 2 to 6 stops, no duplicates&lt;br&gt;• threshold 0–100" vertex="1">
+          <mxGeometry height="120" width="230" x="1415" y="1900" as="geometry" />
+        </mxCell>
+        <mxCell id="n81" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=12;arcSize=12;" value="&lt;b&gt;routingError&lt;/b&gt; set in App.tsx · runPlan()&lt;br&gt;shown on Planner.tsx · processing = false" vertex="1">
+          <mxGeometry height="70" width="290" x="760" y="1930" as="geometry" />
+        </mxCell>
+        <mxCell id="n82" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=12;arcSize=12;" value="&lt;b&gt;RouteEvaluator.java · permute()&lt;/b&gt;&lt;br&gt;every stop order: n! permutations&lt;br&gt;(3 markets → 6, 4 → 24, 6 → 720)" vertex="1">
+          <mxGeometry height="80" width="300" x="1110" y="1960" as="geometry" />
+        </mxCell>
+        <mxCell id="n83" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=12;arcSize=12;" value="&lt;b&gt;RouteEvaluator.java · score()&lt;/b&gt;&lt;br&gt;hours = km ÷ 50 (DataLoader.java · hours())&lt;br&gt;Q(0) = 100&lt;br&gt;Q(k) = Q(k−1) − (1.5 × hours + 0.1 × temp)&lt;br&gt;α, β from FreshnessCalculator.java&lt;br&gt;stop passes if Q ≥ threshold" vertex="1">
+          <mxGeometry height="120" width="330" x="1095" y="2075" as="geometry" />
+        </mxCell>
+        <mxCell id="n84" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=12;arcSize=12;" value="&lt;b&gt;Return JSON (IDs only)&lt;/b&gt;&lt;br&gt;RouteEvaluator.java · evaluate() → RouteController.java · routes()&lt;br&gt;alpha, beta, routes[]: order, stops[], totalKm, totalHours, finalQuality, passing, firstFailing" vertex="1">
+          <mxGeometry height="90" width="330" x="1095" y="2225" as="geometry" />
+        </mxCell>
+        <mxCell id="n85" edge="1" parent="1" source="n63" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeColor=#555555;fontSize=11;labelBackgroundColor=#ffffff;jumpStyle=arc;jumpSize=8;" target="n77" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="n86" edge="1" parent="1" source="n77" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeColor=#555555;fontSize=11;labelBackgroundColor=#ffffff;jumpStyle=arc;jumpSize=8;" target="n78" value="HTTP request">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="n87" edge="1" parent="1" source="n78" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeColor=#b85450;fontSize=11;labelBackgroundColor=#ffffff;jumpStyle=arc;jumpSize=8;" target="n79" value="No">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="n88" edge="1" parent="1" source="n79" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeColor=#b85450;fontSize=11;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;jumpStyle=arc;jumpSize=8;" target="n81" value="error JSON">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1660" y="1850" />
+              <mxPoint x="1660" y="2057" />
+              <mxPoint x="905" y="2057" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="n89" edge="1" parent="1" source="n81" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeColor=#b85450;fontSize=11;labelBackgroundColor=#ffffff;dashed=1;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;jumpStyle=arc;jumpSize=8;" target="n62" value="user edits and retries">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="20" y="1965" />
+              <mxPoint x="20" y="1605" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="n90" edge="1" parent="1" source="n78" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeColor=#555555;fontSize=11;labelBackgroundColor=#ffffff;jumpStyle=arc;jumpSize=8;" target="n82" value="Yes">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="n91" edge="1" parent="1" source="n82" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeColor=#555555;fontSize=11;labelBackgroundColor=#ffffff;jumpStyle=arc;jumpSize=8;" target="n83" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="n92" edge="1" parent="1" source="n83" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeColor=#555555;fontSize=11;labelBackgroundColor=#ffffff;jumpStyle=arc;jumpSize=8;" target="n84" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="n93" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=12;arcSize=12;" value="&lt;b&gt;api.ts · fetchRoutes() maps IDs → names + lat/long&lt;/b&gt;&lt;br&gt;locate() uses planner.ts · findLocation()&lt;br&gt;unknown ID → error" vertex="1">
+          <mxGeometry height="80" width="330" x="395" y="2230" as="geometry" />
+        </mxCell>
+        <mxCell id="n94" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=12;arcSize=12;" value="&lt;b&gt;App.tsx · runPlan(): setResults({ plan, routes, coefficients })&lt;/b&gt;&lt;br&gt;goTo(&quot;results&quot;) · processing = false" vertex="1">
+          <mxGeometry height="60" width="330" x="395" y="2360" as="geometry" />
+        </mxCell>
+        <mxCell id="n95" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=12;arcSize=12;" value="&lt;b&gt;Results.tsx · rankRoutes()&lt;/b&gt; (planner.ts)&lt;br&gt;1. passing routes first&lt;br&gt;2. higher final freshness&lt;br&gt;3. fewer hours" vertex="1">
+          <mxGeometry height="90" width="330" x="395" y="2460" as="geometry" />
+        </mxCell>
+        <mxCell id="n96" parent="1" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=12;fontStyle=1;" value="Best route&lt;br&gt;passes?" vertex="1">
+          <mxGeometry height="110" width="170" x="475" y="2585" as="geometry" />
+        </mxCell>
+        <mxCell id="n97" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=12;arcSize=12;" value="“No route meets the selected requirement.”&lt;br&gt;Shows the best-scoring route and the first stop below the threshold" vertex="1">
+          <mxGeometry height="90" width="290" x="760" y="2595" as="geometry" />
+        </mxCell>
+        <mxCell id="n98" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=12;arcSize=12;" value="&lt;b&gt;Results.tsx · recommended route card&lt;/b&gt;&lt;br&gt;stop order · total km · travel hours · final freshness %" vertex="1">
+          <mxGeometry height="70" width="330" x="395" y="2730" as="geometry" />
+        </mxCell>
+        <mxCell id="n99" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=12;arcSize=12;" value="&lt;b&gt;RouteMap.tsx&lt;/b&gt; (lazy loaded)&lt;br&gt;Leaflet map · farm marker + numbered stops&lt;br&gt;green = pass, red = fail" vertex="1">
+          <mxGeometry height="80" width="330" x="395" y="2840" as="geometry" />
+        </mxCell>
+        <mxCell id="n100" parent="1" style="shape=cloud;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=12;" value="OpenStreetMap&lt;br&gt;tile server" vertex="1">
+          <mxGeometry height="90" width="220" x="1760" y="2845" as="geometry" />
+        </mxCell>
+        <mxCell id="n101" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=12;arcSize=12;" value="&lt;b&gt;osrm.ts · getRouteLine()&lt;/b&gt;&lt;br&gt;check 24-hour localStorage cache&lt;br&gt;else request OSRM (max 1 request / sec)" vertex="1">
+          <mxGeometry height="80" width="290" x="395" y="2960" as="geometry" />
+        </mxCell>
+        <mxCell id="n102" parent="1" style="shape=cloud;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=12;" value="OSRM&lt;br&gt;router.project-osrm.org&lt;br&gt;(road geometry)" vertex="1">
+          <mxGeometry height="110" width="240" x="1750" y="2945" as="geometry" />
+        </mxCell>
+        <mxCell id="n103" parent="1" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=12;fontStyle=1;" value="Road line&lt;br&gt;received?" vertex="1">
+          <mxGeometry height="110" width="170" x="475" y="3080" as="geometry" />
+        </mxCell>
+        <mxCell id="n104" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=12;arcSize=12;" value="Message: road geometry could not be loaded&lt;br&gt;(markers stay on the map)" vertex="1">
+          <mxGeometry height="70" width="290" x="760" y="3100" as="geometry" />
+        </mxCell>
+        <mxCell id="n105" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=12;arcSize=12;" value="&lt;b&gt;RouteMap.tsx&lt;/b&gt; draws the green road line&lt;br&gt;and fits the map to it" vertex="1">
+          <mxGeometry height="60" width="330" x="395" y="3230" as="geometry" />
+        </mxCell>
+        <mxCell id="n106" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=12;arcSize=12;" value="&lt;b&gt;Results.tsx&lt;/b&gt;: &lt;b&gt;Quality by stop&lt;/b&gt; chart · &lt;b&gt;Stop details&lt;/b&gt; table&lt;br&gt;&lt;b&gt;Calculations&lt;/b&gt; section (formula with α = 1.5, β = 0.1)" vertex="1">
+          <mxGeometry height="80" width="330" x="395" y="3330" as="geometry" />
+        </mxCell>
+        <mxCell id="n107" edge="1" parent="1" source="n84" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeColor=#555555;fontSize=11;labelBackgroundColor=#ffffff;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;jumpStyle=arc;jumpSize=8;" target="n93" value="JSON response">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="n108" edge="1" parent="1" source="n93" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeColor=#555555;fontSize=11;labelBackgroundColor=#ffffff;jumpStyle=arc;jumpSize=8;" target="n94" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="n109" edge="1" parent="1" source="n94" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeColor=#555555;fontSize=11;labelBackgroundColor=#ffffff;jumpStyle=arc;jumpSize=8;" target="n95" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="n110" edge="1" parent="1" source="n95" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeColor=#555555;fontSize=11;labelBackgroundColor=#ffffff;jumpStyle=arc;jumpSize=8;" target="n96" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="n111" edge="1" parent="1" source="n96" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeColor=#555555;fontSize=11;labelBackgroundColor=#ffffff;jumpStyle=arc;jumpSize=8;" target="n98" value="Yes">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="n112" edge="1" parent="1" source="n96" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeColor=#b85450;fontSize=11;labelBackgroundColor=#ffffff;jumpStyle=arc;jumpSize=8;" target="n97" value="No">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="n113" edge="1" parent="1" source="n97" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeColor=#b85450;fontSize=11;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=1;entryY=0.25;entryDx=0;entryDy=0;jumpStyle=arc;jumpSize=8;" target="n99" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="905" y="2860" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="n114" edge="1" parent="1" source="n98" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeColor=#555555;fontSize=11;labelBackgroundColor=#ffffff;jumpStyle=arc;jumpSize=8;" target="n99" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="n115" edge="1" parent="1" source="n99" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeColor=#9673a6;fontSize=11;labelBackgroundColor=#ffffff;dashed=1;exitX=1;exitY=0.625;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;jumpStyle=arc;jumpSize=8;" target="n100" value="map tiles">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="n116" edge="1" parent="1" source="n99" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeColor=#555555;fontSize=11;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;jumpStyle=arc;jumpSize=8;" target="n101" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="n117" edge="1" parent="1" source="n101" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeColor=#9673a6;fontSize=11;labelBackgroundColor=#ffffff;dashed=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;jumpStyle=arc;jumpSize=8;" target="n102" value="HTTP request">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="n118" edge="1" parent="1" source="n101" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeColor=#555555;fontSize=11;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;jumpStyle=arc;jumpSize=8;" target="n103" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="n119" edge="1" parent="1" source="n103" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeColor=#555555;fontSize=11;labelBackgroundColor=#ffffff;jumpStyle=arc;jumpSize=8;" target="n105" value="Yes">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="n120" edge="1" parent="1" source="n103" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeColor=#b85450;fontSize=11;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;jumpStyle=arc;jumpSize=8;" target="n104" value="No">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="n121" edge="1" parent="1" source="n104" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeColor=#b85450;fontSize=11;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;jumpStyle=arc;jumpSize=8;" target="n106" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="905" y="3370" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="n122" edge="1" parent="1" source="n105" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeColor=#555555;fontSize=11;labelBackgroundColor=#ffffff;jumpStyle=arc;jumpSize=8;" target="n106" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="n123" parent="1" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=12;fontStyle=1;" value="Next&lt;br&gt;action?" vertex="1">
+          <mxGeometry height="120" width="190" x="70" y="3480" as="geometry" />
+        </mxCell>
+        <mxCell id="n124" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=12;arcSize=12;" value="&lt;b&gt;Comparison.tsx&lt;/b&gt;&lt;br&gt;sortRoutes(): freshness ↓ then hours ↑&lt;br&gt;filters: All · Passing · Rejected · Unavailable&lt;br&gt;expand a row to see its stops" vertex="1">
+          <mxGeometry height="100" width="330" x="395" y="3590" as="geometry" />
+        </mxCell>
+        <mxCell id="n125" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=12;arcSize=12;" value="&lt;b&gt;Edit Inputs&lt;/b&gt; (App.tsx · onEdit)&lt;br&gt;setPlan(results.plan) → goTo(&quot;planner&quot;)&lt;br&gt;back to Planner with old inputs" vertex="1">
+          <mxGeometry height="80" width="290" x="760" y="3500" as="geometry" />
+        </mxCell>
+        <mxCell id="n126" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=12;arcSize=12;" value="&lt;b&gt;Start New Plan&lt;/b&gt;&lt;br&gt;App.tsx · startPlan() → blank Planner" vertex="1">
+          <mxGeometry height="60" width="290" x="760" y="3720" as="geometry" />
+        </mxCell>
+        <mxCell id="n127" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;arcSize=18;" value="Read / print the result&lt;br&gt;(buttons hidden when printing)" vertex="1">
+          <mxGeometry height="70" width="260" x="35" y="3790" as="geometry" />
+        </mxCell>
+        <mxCell id="n128" edge="1" parent="1" source="n106" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeColor=#555555;fontSize=11;labelBackgroundColor=#ffffff;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;jumpStyle=arc;jumpSize=8;" target="n123" value="results shown">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="165" y="3370" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="n129" edge="1" parent="1" source="n123" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeColor=#555555;fontSize=11;labelBackgroundColor=#ffffff;exitX=0.75;exitY=0.75;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;jumpStyle=arc;jumpSize=8;" target="n124" value="“Compare All N Routes”">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="212.5" y="3640" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="n130" edge="1" parent="1" source="n123" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeColor=#555555;fontSize=11;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;jumpStyle=arc;jumpSize=8;" target="n125" value="“Edit Inputs”">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="n131" edge="1" parent="1" source="n123" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeColor=#555555;fontSize=11;labelBackgroundColor=#ffffff;exitX=0.625;exitY=0.875;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;jumpStyle=arc;jumpSize=8;" target="n126" value="“Start New Plan”">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="188.75" y="3750" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="n132" edge="1" parent="1" source="n123" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeColor=#555555;fontSize=11;labelBackgroundColor=#ffffff;dashed=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;jumpStyle=arc;jumpSize=8;" target="n127" value="done">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="n133" edge="1" parent="1" source="n124" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeColor=#555555;fontSize=11;labelBackgroundColor=#ffffff;dashed=1;exitX=1;exitY=0.3;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;jumpStyle=arc;jumpSize=8;" target="n95" value="“← Back to Results”">
+          <mxGeometry relative="1" x="-0.81" as="geometry">
+            <Array as="points">
+              <mxPoint x="1072" y="3620" />
+              <mxPoint x="1072" y="2505" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="n134" edge="1" parent="1" source="n125" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeColor=#82b366;fontSize=11;labelBackgroundColor=#ffffff;dashed=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;jumpStyle=arc;jumpSize=8;" target="n54" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1058" y="3540" />
+              <mxPoint x="1058" y="1120" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="n135" edge="1" parent="1" source="n126" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeColor=#82b366;fontSize=11;labelBackgroundColor=#ffffff;dashed=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;jumpStyle=arc;jumpSize=8;" target="n48" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1086" y="3750" />
+              <mxPoint x="1086" y="980" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="n136" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#999999;verticalAlign=top;fontStyle=1;fontSize=13;arcSize=4;" value="Legend" vertex="1">
+          <mxGeometry height="300" width="540" x="1100" y="3480" as="geometry" />
+        </mxCell>
+        <mxCell id="n137" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;arcSize=18;" value="" vertex="1">
+          <mxGeometry height="44" width="70" x="1120" y="3520" as="geometry" />
+        </mxCell>
+        <mxCell id="n138" parent="1" style="text;html=1;align=left;verticalAlign=middle;fontSize=12;" value="User action" vertex="1">
+          <mxGeometry height="44" width="170" x="1200" y="3520" as="geometry" />
+        </mxCell>
+        <mxCell id="n139" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=12;arcSize=12;" value="" vertex="1">
+          <mxGeometry height="44" width="70" x="1385" y="3520" as="geometry" />
+        </mxCell>
+        <mxCell id="n140" parent="1" style="text;html=1;align=left;verticalAlign=middle;fontSize=12;" value="Frontend step (React)" vertex="1">
+          <mxGeometry height="44" width="170" x="1465" y="3520" as="geometry" />
+        </mxCell>
+        <mxCell id="n141" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=12;arcSize=12;" value="" vertex="1">
+          <mxGeometry height="44" width="70" x="1120" y="3582" as="geometry" />
+        </mxCell>
+        <mxCell id="n142" parent="1" style="text;html=1;align=left;verticalAlign=middle;fontSize=12;" value="Backend step (Spring Boot)" vertex="1">
+          <mxGeometry height="44" width="170" x="1200" y="3582" as="geometry" />
+        </mxCell>
+        <mxCell id="n143" parent="1" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;size=10;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=12;" value="" vertex="1">
+          <mxGeometry height="44" width="70" x="1385" y="3582" as="geometry" />
+        </mxCell>
+        <mxCell id="n144" parent="1" style="text;html=1;align=left;verticalAlign=middle;fontSize=12;" value="CSV data file" vertex="1">
+          <mxGeometry height="44" width="170" x="1465" y="3582" as="geometry" />
+        </mxCell>
+        <mxCell id="n145" parent="1" style="shape=cloud;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=12;" value="" vertex="1">
+          <mxGeometry height="44" width="70" x="1120" y="3644" as="geometry" />
+        </mxCell>
+        <mxCell id="n146" parent="1" style="text;html=1;align=left;verticalAlign=middle;fontSize=12;" value="External service" vertex="1">
+          <mxGeometry height="44" width="170" x="1200" y="3644" as="geometry" />
+        </mxCell>
+        <mxCell id="n147" parent="1" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=12;fontStyle=1;" value="" vertex="1">
+          <mxGeometry height="44" width="70" x="1385" y="3644" as="geometry" />
+        </mxCell>
+        <mxCell id="n148" parent="1" style="text;html=1;align=left;verticalAlign=middle;fontSize=12;" value="Decision" vertex="1">
+          <mxGeometry height="44" width="170" x="1465" y="3644" as="geometry" />
+        </mxCell>
+        <mxCell id="n149" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=12;arcSize=12;" value="" vertex="1">
+          <mxGeometry height="44" width="70" x="1120" y="3706" as="geometry" />
+        </mxCell>
+        <mxCell id="n150" parent="1" style="text;html=1;align=left;verticalAlign=middle;fontSize=12;" value="Error / failure path" vertex="1">
+          <mxGeometry height="44" width="170" x="1200" y="3706" as="geometry" />
+        </mxCell>
+        <mxCell id="n151" parent="1" style="text;html=1;align=left;verticalAlign=middle;fontSize=11;" value="Solid arrow = main flow&lt;br&gt;Dashed arrow = loop back / external call" vertex="1">
+          <mxGeometry height="60" width="250" x="1385" y="3706" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

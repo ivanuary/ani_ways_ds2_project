@@ -133,7 +133,7 @@ export default function Planner(props: PlannerProps) {
                 backLabel="Back to Home"
                 nextLabel="Continue"
                 onBack={onHome}
-                onNext={() => goToStep(2)}
+                onNext={() => goToStep(2)} //const [step, setStep] = useState(1);
                 nextDisabled={!dataset || Boolean(datasetError) || !locationsValid}
               />
             </>

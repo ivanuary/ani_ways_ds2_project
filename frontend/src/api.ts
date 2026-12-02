@@ -28,8 +28,8 @@ export type Coefficients = { alpha: number; beta: number };
 const round = (value: number) => Math.round(value * 100) / 100;
 
 export async function fetchRoutes(
-  plan: Plan,
-  dataset: AgriFreshDataset,
+  plan: Plan, //Contains the user's selected farm, markets, and threshold.
+  dataset: AgriFreshDataset, //Contains the project's dataset information.
 ): Promise<{ routes: Route[]; coefficients: Coefficients }> {
   const query = new URLSearchParams({ start: plan.farmId, threshold: String(plan.threshold) });
   plan.marketIds.forEach((id) => query.append("stops", id));
